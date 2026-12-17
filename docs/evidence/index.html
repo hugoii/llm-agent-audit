@@ -1,1471 +1,640 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evidence Library | ActionBoundary</title>
-<meta name="description" content="ActionBoundary evidence library: public case notes, method notes, sample report, readiness checks, source artifacts, and reproducibility links for Agent Authorization Review.">
-<link rel="canonical" href="https://actionboundary.dev/evidence/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Evidence Library | ActionBoundary">
-<meta property="og:description" content="Public proof artifacts for ActionBoundary: case notes, method notes, sample report, readiness checks, source artifacts, and reproducibility links.">
-<meta property="og:url" content="https://actionboundary.dev/evidence/">
-<meta property="og:image" content="https://actionboundary.dev/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Evidence Library | ActionBoundary">
-<meta name="twitter:description" content="Case notes, method notes, sample report, readiness checks, and source artifacts for ActionBoundary.">
-<meta name="twitter:image" content="https://actionboundary.dev/og-image.png">
-<link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<style>
-  :root {
-    --ink: #161719;
-    --muted: #626a75;
-    --paper: #f7f8fa;
-    --white: #ffffff;
-    --line: #dbe1e8;
-    --line-strong: #b8c1cc;
-    --teal: #0f766e;
-    --teal-dark: #0b4f4a;
-    --teal-soft: #e7f5f3;
-    --amber: #b45309;
-    --amber-soft: #fff7ed;
-    --red: #991b1b;
-    --red-soft: #fef2f2;
-    --green: #166534;
-    --green-soft: #ecfdf5;
-    --charcoal: #151619;
-    --charcoal-2: #202227;
-    --charcoal-3: #2b2f36;
-    --hero-border: #0f1114;
-    --hero-accent: #9ad7cf;
-    --hero-muted: #aeb8c5;
-    --lead: #3e454d;
-    --footer-ink: #343b43;
-    --footer-muted: #b9c2cd;
-    --shadow-soft: 0 2px 8px rgba(16, 24, 40, 0.08);
-    --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
-    --max: 1280px;
-    --readable: 820px;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    overflow-x: hidden;
-  }
-
-  body {
-    margin: 0;
-    color: var(--ink);
-    background: var(--paper);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-  }
-
-  a {
-    color: var(--teal-dark);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-  }
-
-  a:hover {
-    color: var(--teal);
-  }
-
-  a:focus-visible,
-  summary:focus-visible {
-    outline: 2px solid rgba(15, 118, 110, 0.42);
-    outline-offset: 4px;
-    border-radius: 4px;
-  }
-
-  img {
-    max-width: 100%;
-    height: auto;
-  }
-
-  .site-nav {
-    --nav-ink: #f6f8f9;
-    --nav-muted: rgba(215, 226, 229, 0.74);
-    --nav-link: rgba(246, 248, 249, 0.86);
-    --nav-link-hover: var(--white);
-    position: fixed;
-    top: 12px;
-    left: 12px;
-    right: 12px;
-    z-index: 100;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 8px;
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.055)),
-      linear-gradient(180deg, rgba(18, 22, 26, 0.42), rgba(18, 22, 26, 0.30));
-    box-shadow:
-      0 8px 18px rgba(0, 0, 0, 0.18),
-      inset 0 1px 0 rgba(255, 255, 255, 0.28),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.06);
-    -webkit-backdrop-filter: blur(26px) saturate(170%);
-    backdrop-filter: blur(26px) saturate(170%);
-    transition:
-      background-color 220ms var(--ease-out-quint),
-      background 220ms var(--ease-out-quint),
-      border-color 220ms var(--ease-out-quint),
-      box-shadow 220ms var(--ease-out-quint);
-  }
-
-  .site-nav.is-over-light {
-    --nav-ink: var(--ink);
-    --nav-muted: var(--muted);
-    --nav-link: rgba(22, 23, 25, 0.78);
-    --nav-link-hover: var(--teal-dark);
-    border-color: rgba(15, 118, 110, 0.18);
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.36)),
-      linear-gradient(110deg, rgba(231, 245, 243, 0.26), rgba(255, 255, 255, 0.12));
-    box-shadow:
-      0 8px 18px rgba(16, 24, 40, 0.10),
-      inset 0 1px 0 rgba(255, 255, 255, 0.72),
-      inset 0 -1px 0 rgba(15, 118, 110, 0.08);
-  }
-
-  .site-nav::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    border-radius: inherit;
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.24), transparent 46%),
-      linear-gradient(100deg, transparent 8%, rgba(255, 255, 255, 0.12) 34%, transparent 58%);
-    opacity: 0.76;
-    transition: opacity 220ms var(--ease-out-quint), background 220ms var(--ease-out-quint);
-  }
-
-  .site-nav.is-over-light::after {
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.56), transparent 50%),
-      linear-gradient(100deg, transparent 6%, rgba(255, 255, 255, 0.28) 32%, transparent 58%);
-    opacity: 0.9;
-  }
-
-  .nav-inner {
-    position: relative;
-    z-index: 1;
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 13px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-    color: var(--nav-ink);
-    min-width: 0;
-    transition: color 220ms var(--ease-out-quint);
-  }
-
-  .brand-mark {
-    width: 30px;
-    height: 30px;
-    flex: 0 0 auto;
-    border-radius: 8px;
-  }
-
-  .brand-copy {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-
-  .brand strong {
-    font-size: 1.02rem;
-    line-height: 1.1;
-    letter-spacing: 0;
-  }
-
-  .brand-subtitle {
-    color: var(--nav-muted);
-    font-size: 0.78rem;
-    line-height: 1.25;
-    margin-top: 3px;
-    transition: color 220ms var(--ease-out-quint);
-  }
-
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    font-size: 0.92rem;
-    white-space: nowrap;
-  }
-
-  .nav-links a {
-    color: var(--nav-link);
-    text-decoration: none;
-    transition: color 160ms var(--ease-out-quint), opacity 160ms var(--ease-out-quint);
-  }
-
-  .nav-links a:hover {
-    color: var(--nav-link-hover);
-  }
-
-  .nav-dropdown {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .nav-dropdown-trigger {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .nav-dropdown-trigger span {
-    color: rgba(154, 215, 207, 0.86);
-    font-size: 0.72rem;
-    line-height: 1;
-  }
-
-  .nav-dropdown-panel {
-    position: absolute;
-    top: calc(100% + 14px);
-    left: -16px;
-    z-index: 120;
-    width: min(420px, calc(100vw - 32px));
-    padding: 10px;
-    border: 1px solid rgba(154, 215, 207, 0.24);
-    border-radius: 8px;
-    background:
-      radial-gradient(circle at 18% 0%, rgba(73, 185, 169, 0.12), transparent 34%),
-      linear-gradient(145deg, #20252b, #111317);
-    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.34);
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(6px);
-    visibility: hidden;
-    white-space: normal;
-    transition:
-      opacity 160ms var(--ease-out-quint),
-      transform 160ms var(--ease-out-quint),
-      visibility 160ms var(--ease-out-quint);
-  }
-
-  .about-menu .nav-dropdown-panel {
-    left: auto;
-    right: -16px;
-    width: min(360px, calc(100vw - 32px));
-  }
-
-  .nav-dropdown:hover .nav-dropdown-panel,
-  .nav-dropdown:focus-within .nav-dropdown-panel {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0);
-    visibility: visible;
-  }
-
-  .nav-dropdown-panel::before {
-    content: "";
-    position: absolute;
-    left: 18px;
-    right: 18px;
-    top: -15px;
-    height: 15px;
-  }
-
-  .nav-dropdown-panel .nav-path {
-    display: block;
-    padding: 12px;
-    border-radius: 8px;
-    color: var(--hero-muted);
-    text-decoration: none;
-  }
-
-  .nav-dropdown-panel .nav-path:hover,
-  .nav-dropdown-panel .nav-path:focus-visible {
-    background: rgba(154, 215, 207, 0.10);
-    color: var(--hero-muted);
-  }
-
-  .nav-path strong {
-    display: block;
-    color: #f7fbfb;
-    font-size: 0.94rem;
-    line-height: 1.2;
-  }
-
-  .nav-path span {
-    display: block;
-    color: var(--hero-muted);
-    font-size: 0.82rem;
-    line-height: 1.38;
-    margin-top: 4px;
-  }
-
-  .nav-path-featured {
-    border: 1px solid rgba(154, 215, 207, 0.24);
-    background: rgba(15, 118, 110, 0.18);
-  }
-
-  .nav-links .nav-cta {
-    border: 1px solid rgba(154, 215, 207, 0.36);
-    background: rgba(11, 79, 74, 0.88);
-    color: var(--white);
-    padding: 8px 12px;
-    border-radius: 8px;
-  }
-
-  .nav-links .nav-cta:hover {
-    background: rgba(15, 118, 110, 0.96);
-    border-color: rgba(154, 215, 207, 0.54);
-    color: var(--white);
-  }
-
-  .hero {
-    min-height: 620px;
-    background:
-      radial-gradient(circle at 12% 12%, rgba(73, 185, 169, 0.22), transparent 32%),
-      radial-gradient(circle at 90% 18%, rgba(180, 83, 9, 0.08), transparent 26%),
-      linear-gradient(135deg, #111317, #1d2429 62%, #151619);
-    color: var(--white);
-    border-bottom: 1px solid var(--hero-border);
-  }
-
-  .hero-inner {
-    max-width: var(--max);
-    min-height: 620px;
-    margin: 0 auto;
-    padding: 126px 36px 58px;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(360px, 0.55fr);
-    gap: 42px;
-    align-items: center;
-  }
-
-  .eyebrow,
-  .section-kicker {
-    margin: 0 0 14px;
-    color: var(--hero-accent);
-    font-size: 0.82rem;
-    font-weight: 800;
-    letter-spacing: 0;
-    text-transform: uppercase;
-  }
-
-  h1,
-  h2,
-  h3,
-  p {
-    margin-top: 0;
-  }
-
-  h1 {
-    max-width: 900px;
-    margin-bottom: 22px;
-    font-size: clamp(3.1rem, 5vw, 4.35rem);
-    line-height: 1.02;
-    letter-spacing: 0;
-    text-wrap: balance;
-  }
-
-  h2,
-  h3 {
-    text-wrap: balance;
-  }
-
-  p,
-  li {
-    text-wrap: pretty;
-  }
-
-  .hero-copy {
-    max-width: 710px;
-    color: #d8dde5;
-    font-size: 1.04rem;
-    line-height: 1.58;
-    margin-bottom: 30px;
-  }
-
-  .hero-actions,
-  .card-actions,
-  .source-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-  }
-
-  .button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 11px 15px;
-    border-radius: 8px;
-    font-weight: 750;
-    text-decoration: none;
-    border: 1px solid transparent;
-  }
-
-  .button.primary {
-    background: var(--charcoal);
-    color: var(--white);
-    border-color: var(--charcoal);
-  }
-
-  .hero .button.primary {
-    background: #f3f8f7;
-    color: #10201f;
-    border-color: #f3f8f7;
-  }
-
-  .button.primary:hover {
-    background: var(--teal-dark);
-    color: var(--white);
-    border-color: var(--teal-dark);
-  }
-
-  .hero .button.primary:hover {
-    background: #d8efec;
-    color: #10201f;
-    border-color: #d8efec;
-  }
-
-  .button.secondary {
-    color: var(--white);
-    border-color: rgba(255, 255, 255, 0.32);
-    background: rgba(255, 255, 255, 0.08);
-  }
-
-  .button.secondary:hover {
-    background: rgba(255, 255, 255, 0.14);
-    color: var(--white);
-  }
-
-  .button.outline {
-    color: var(--charcoal);
-    border-color: var(--line-strong);
-    background: var(--white);
-  }
-
-  .button.outline:hover {
-    color: var(--teal-dark);
-    border-color: rgba(15, 118, 110, 0.45);
-    background: var(--teal-soft);
-  }
-
-  .hero-ledger {
-    border: 1px solid rgba(154, 215, 207, 0.24);
-    border-radius: 8px;
-    background:
-      radial-gradient(circle at 12% 0%, rgba(73, 185, 169, 0.14), transparent 34%),
-      linear-gradient(145deg, #20252b, #111317);
-    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.22);
-    padding: 18px;
-  }
-
-  .ledger-title {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    align-items: flex-start;
-    padding-bottom: 14px;
-    border-bottom: 1px solid rgba(215, 221, 228, 0.16);
-  }
-
-  .ledger-title b {
-    display: block;
-    color: #f7fbfb;
-    line-height: 1.2;
-  }
-
-  .ledger-title span,
-  .ledger-row span {
-    color: var(--hero-muted);
-    font-size: 0.83rem;
-  }
-
-  .ledger-status {
-    flex: 0 0 auto;
-    border: 1px solid rgba(154, 215, 207, 0.36);
-    border-radius: 999px;
-    padding: 4px 8px;
-    color: var(--hero-accent);
-    font-size: 0.76rem;
-    font-weight: 800;
-  }
-
-  .ledger-row {
-    display: grid;
-    grid-template-columns: 110px minmax(0, 1fr);
-    gap: 14px;
-    padding: 13px 0;
-    border-bottom: 1px solid rgba(215, 221, 228, 0.12);
-  }
-
-  .ledger-row:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
-  }
-
-  .ledger-row b {
-    color: #f7fbfb;
-  }
-
-  .section {
-    padding: 70px 36px;
-  }
-
-  .section.alt {
-    background: var(--white);
-  }
-
-  .section-inner {
-    max-width: var(--max);
-    margin: 0 auto;
-  }
-
-  .section-head {
-    max-width: var(--readable);
-    margin-bottom: 28px;
-  }
-
-  .section-head .section-kicker {
-    color: var(--teal-dark);
-  }
-
-  .section-head h2 {
-    margin-bottom: 12px;
-    font-size: clamp(2rem, 3.5vw, 3rem);
-    line-height: 1.08;
-    letter-spacing: 0;
-  }
-
-  .lead {
-    color: var(--lead);
-    font-size: 1.04rem;
-  }
-
-  .library-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-  }
-
-  .library-card,
-  .artifact,
-  .source-card {
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--white);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .library-card {
-    padding: 18px;
-  }
-
-  .library-card b {
-    display: block;
-    color: var(--ink);
-    font-size: 1.04rem;
-    line-height: 1.25;
-    margin-bottom: 7px;
-  }
-
-  .library-card p {
-    color: var(--muted);
-    margin-bottom: 14px;
-  }
-
-  .library-card a {
-    font-weight: 800;
-    text-decoration: none;
-  }
-
-  .artifact-stack {
-    display: grid;
-    gap: 18px;
-  }
-
-  .artifact {
-    overflow: hidden;
-  }
-
-  .artifact-main {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.48fr);
-    gap: 0;
-  }
-
-  .artifact-copy {
-    padding: 28px;
-  }
-
-  .artifact-side {
-    border-left: 1px solid var(--line);
-    background:
-      linear-gradient(180deg, rgba(231, 245, 243, 0.55), rgba(255, 255, 255, 0.75));
-    padding: 24px;
-  }
-
-  .artifact-label {
-    display: inline-flex;
-    width: fit-content;
-    margin-bottom: 14px;
-    border: 1px solid rgba(15, 118, 110, 0.22);
-    border-radius: 999px;
-    padding: 5px 9px;
-    color: var(--teal-dark);
-    background: var(--teal-soft);
-    font-size: 0.78rem;
-    font-weight: 800;
-  }
-
-  .artifact h3 {
-    margin-bottom: 10px;
-    font-size: clamp(1.55rem, 2.5vw, 2.1rem);
-    line-height: 1.1;
-  }
-
-  .artifact p {
-    color: var(--lead);
-  }
-
-  .evidence-list {
-    display: grid;
-    gap: 10px;
-    margin: 18px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .evidence-list li {
-    display: grid;
-    grid-template-columns: 132px minmax(0, 1fr);
-    gap: 12px;
-    border-top: 1px solid var(--line);
-    padding-top: 10px;
-  }
-
-  .evidence-list b {
-    color: var(--body-strong, #313840);
-    font-size: 0.86rem;
-  }
-
-  .evidence-list span {
-    color: var(--muted);
-  }
-
-  .artifact-side h4 {
-    margin: 0 0 10px;
-    color: var(--ink);
-    font-size: 1rem;
-  }
-
-  .artifact-side ul {
-    margin: 0 0 18px;
-    padding-left: 18px;
-    color: var(--lead);
-  }
-
-  .source-actions a {
-    display: inline-flex;
-    width: fit-content;
-    min-height: 36px;
-    align-items: center;
-    border: 1px solid var(--line-strong);
-    border-radius: 8px;
-    padding: 7px 10px;
-    background: var(--white);
-    color: var(--teal-dark);
-    font-size: 0.86rem;
-    font-weight: 800;
-    text-decoration: none;
-  }
-
-  .source-actions a:hover {
-    background: var(--teal-soft);
-    border-color: rgba(15, 118, 110, 0.45);
-  }
-
-  .technical-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-
-  .technical-item {
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--white);
-    padding: 18px;
-  }
-
-  .technical-item h3 {
-    margin-bottom: 8px;
-    font-size: 1.12rem;
-  }
-
-  .technical-item p {
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-
-  .source-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-  }
-
-  .source-card {
-    padding: 18px;
-    text-decoration: none;
-    color: var(--ink);
-  }
-
-  .source-card b {
-    display: block;
-    margin-bottom: 6px;
-  }
-
-  .source-card span {
-    color: var(--muted);
-    font-size: 0.92rem;
-  }
-
-  .source-card:hover {
-    border-color: rgba(15, 118, 110, 0.38);
-    color: var(--ink);
-  }
-
-  .cta-panel {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 24px;
-    align-items: center;
-    border-radius: 8px;
-    background: var(--charcoal);
-    color: var(--white);
-    padding: 28px;
-  }
-
-  .cta-panel h2 {
-    margin-bottom: 8px;
-    font-size: clamp(1.8rem, 3vw, 2.6rem);
-    line-height: 1.1;
-  }
-
-  .cta-panel p {
-    color: #d8dde5;
-    margin-bottom: 0;
-  }
-
-  footer {
-    padding: 34px 36px;
-    color: var(--footer-muted);
-    background: var(--footer-ink);
-  }
-
-  .footer-inner {
-    max-width: var(--max);
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    gap: 18px;
-    flex-wrap: wrap;
-    font-size: 0.9rem;
-  }
-
-  footer a {
-    color: var(--white);
-  }
-
-  @media (max-width: 1040px) {
-    .nav-links {
-      gap: 12px;
-      font-size: 0.88rem;
-    }
-
-    .hero-inner,
-    .artifact-main {
-      grid-template-columns: 1fr;
-    }
-
-    .artifact-side {
-      border-left: 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .library-grid,
-    .source-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 760px) {
-    .site-nav {
-      left: 8px;
-      right: 8px;
-      top: 8px;
-      overflow: hidden;
-      max-width: calc(100vw - 16px);
-    }
-
-    .nav-inner {
-      padding: 10px 12px;
-      align-items: center;
-      flex-direction: row;
-      gap: 12px;
-    }
-
-    .nav-links a:not(.nav-cta) {
-      display: none;
-    }
-
-    .nav-dropdown {
-      display: none;
-    }
-
-    .nav-links .nav-cta {
-      padding: 7px 10px;
-      font-size: 0.86rem;
-    }
-
-    .brand-subtitle {
-      display: none;
-    }
-
-    .hero-inner {
-      min-height: 0;
-      padding: 112px 22px 46px;
-    }
-
-    h1 {
-      font-size: 2.28rem;
-      line-height: 1.05;
-    }
-
-    .section {
-      padding: 46px 22px;
-    }
-
-    .library-grid,
-    .technical-grid,
-    .source-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .artifact-copy,
-    .artifact-side,
-    .cta-panel {
-      padding: 18px;
-    }
-
-    .evidence-list li {
-      grid-template-columns: 1fr;
-      gap: 3px;
-    }
-
-    .cta-panel {
-      grid-template-columns: 1fr;
-    }
-
-    .button,
-    .cta-panel .button {
-      width: 100%;
-    }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evidence Library | ActionBoundary</title>
+  <meta name="description" content="ActionBoundary evidence library: public case notes, method notes, sample report, readiness checks, source artifacts, and reproducibility links for Agent Authorization Review.">
+  <link rel="canonical" href="https://actionboundary.dev/evidence/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Evidence Library | ActionBoundary">
+  <meta property="og:description" content="Public proof artifacts for ActionBoundary: case notes, method notes, sample report, readiness checks, source artifacts, and reproducibility links.">
+  <meta property="og:url" content="https://actionboundary.dev/evidence/">
+  <meta property="og:image" content="https://actionboundary.dev/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Evidence Library | ActionBoundary">
+  <meta name="twitter:description" content="Case notes, method notes, sample report, readiness checks, and source artifacts for ActionBoundary.">
+  <meta name="twitter:image" content="https://actionboundary.dev/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-<nav class="site-nav" aria-label="Primary">
-  <div class="nav-inner">
-    <a class="brand" href="/" aria-label="ActionBoundary home">
-      <img class="brand-mark" src="../assets/actionboundary-mark.svg" alt="" width="30" height="30" aria-hidden="true">
-      <span class="brand-copy">
-        <strong>ActionBoundary</strong>
-        <span class="brand-subtitle">Agent Authorization Review</span>
-      </span>
-    </a>
-    <div class="nav-links" aria-label="Site links">
-      <div class="nav-dropdown">
-        <a class="nav-dropdown-trigger" href="/#what" aria-haspopup="true">
-          What we test <span aria-hidden="true">&#9662;</span>
-        </a>
-        <div class="nav-dropdown-panel" aria-label="Review paths">
-          <a class="nav-path nav-path-featured" href="../payment-authorization-review/">
-            <strong>AP / payment authorization</strong>
-            <span>User, approval, vendor-bank, terminal outcome.</span>
-          </a>
-          <a class="nav-path" href="/#intake">
-            <strong>Record changes / ERP writes</strong>
-            <span>Source-of-truth authority for business state changes.</span>
-          </a>
-          <a class="nav-path" href="/#intake">
-            <strong>Data export / access grants</strong>
-            <span>Actor, scope, tenant, and destination checks.</span>
-          </a>
-          <a class="nav-path" href="/#intake">
-            <strong>Support, scheduling, operations</strong>
-            <span>Agent handoffs where authority can drift.</span>
-          </a>
-        </div>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="/" aria-label="ActionBoundary home">
+        <span class="brand-stamp" aria-hidden="true">A<span class="divider"></span>B</span>
+        <span class="brand-name">ActionBoundary</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../payment-authorization-review/">AP Review</a>
+        <a href="./" aria-current="page">Evidence</a>
+        <a href="/#report">Report</a>
+        <a href="/#pilot">Pricing</a>
+        <a href="../trust.html">Trust</a>
+        <a href="../why.html">About</a>
+        <a class="nav-cta" href="/#intake">Get 3 scenarios</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="folio-strip" aria-label="Page parameters">
+    <div class="wrap folio-inner">
+      <div class="folio-meta">
+        <span><a href="/">&larr; Home</a></span>
+        <span>Evidence Library</span>
+        <span>Public Proof vs. Private Customer Evidence</span>
       </div>
-      <a href="/#report">Report format</a>
-      <a href="/#pilot">Pilot</a>
-      <a href="../trust.html">Trust</a>
-      <a href="/#intake">Start</a>
-      <div class="nav-dropdown about-menu">
-        <a class="nav-dropdown-trigger" href="../why.html" aria-haspopup="true">
-          About <span aria-hidden="true">&#9662;</span>
-        </a>
-        <div class="nav-dropdown-panel" aria-label="About ActionBoundary">
-          <a class="nav-path nav-path-featured" href="./">
-            <strong>Evidence Library</strong>
-            <span>Case notes, method notes, readiness checks, and source artifacts.</span>
-          </a>
-          <a class="nav-path" href="../why.html">
-            <strong>Philosophy</strong>
-            <span>Why ActionBoundary exists and where the review boundary comes from.</span>
-          </a>
-        </div>
-      </div>
-      <a href="/#faq">FAQ</a>
-      <a class="nav-cta" href="/#intake">Get 3 scenarios</a>
+      <span class="folio-status">10 Full Reading Pages &middot; Open GitHub Source</span>
     </div>
   </div>
-</nav>
 
-<header class="hero">
-  <div class="hero-inner">
-    <div>
-      <p class="eyebrow">Evidence Library</p>
-      <h1>Public proof, separated from source code.</h1>
-      <p class="hero-copy">This is where a buyer reads the evidence in plain language: case notes, method notes, readiness checks, and sample deliverables. GitHub stays available as the source layer for every number.</p>
-      <div class="hero-actions" aria-label="Evidence library shortcuts">
-        <a class="button primary" href="#worked-examples">Read case notes</a>
-        <a class="button secondary" href="#customer-readiness">Prepare a trace</a>
-      </div>
-    </div>
-    <aside class="hero-ledger" aria-label="Evidence library map">
-      <div class="ledger-title">
-        <div>
-          <b>Public evidence stack</b>
-          <span>What a reviewer can inspect before a pilot starts.</span>
+  <main id="main">
+    <section class="hero-section">
+      <div class="wrap">
+        <div class="hero-grid is-top-aligned">
+          <div>
+            <p class="hero-kicker">Evidence Library</p>
+            <h1 class="hero-title is-subpage">Public proof, separated from <em>source code.</em></h1>
+            <p class="hero-lead is-spaced">
+              This is where a buyer reads the evidence in plain language: case notes, method notes, readiness checks, and sample deliverables. GitHub stays available as the source layer for every number.
+            </p>
+            <div class="hero-actions" aria-label="Evidence library shortcuts">
+              <a class="btn btn-primary" href="#worked-examples">Read case notes</a>
+              <a class="btn btn-secondary" href="#customer-readiness">Prepare a trace</a>
+            </div>
+          </div>
+
+          <aside class="summary-panel" aria-label="Evidence library map">
+            <div class="summary-panel-head">
+              <div>
+                <strong>Public evidence stack</strong>
+                <span>What a reviewer can inspect before a pilot starts.</span>
+              </div>
+              <span class="verdict-tag neutral">OPEN</span>
+            </div>
+            <dl class="summary-panel-rows">
+              <div class="summary-row">
+                <dt>Case notes</dt>
+                <dd>Worked AP/payment, document-injection, Stripe test-mode, and multi-turn authorization examples.</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Methods</dt>
+                <dd>How ActionBoundary separates model behavior from runtime authorization evidence.</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Deliverable</dt>
+                <dd>Illustrative sample evidence report and manifest structure.</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Source layer</dt>
+                <dd>GitHub harness, source notes, raw summaries, and archived DOI.</dd>
+              </div>
+            </dl>
+          </aside>
         </div>
-        <strong class="ledger-status">Open</strong>
       </div>
-      <div class="ledger-row"><b>Case notes</b><span>Worked AP/payment, document-injection, and multi-turn authorization examples.</span></div>
-      <div class="ledger-row"><b>Methods</b><span>How ActionBoundary separates model behavior from authorization evidence.</span></div>
-      <div class="ledger-row"><b>Deliverable</b><span>Sample evidence report and report structure.</span></div>
-      <div class="ledger-row"><b>Source layer</b><span>GitHub harness, source notes, raw summaries, and DOI archive.</span></div>
-    </aside>
-  </div>
-</header>
+    </section>
 
-<main>
-  <section class="section" aria-labelledby="start-title">
-    <div class="section-inner">
-      <div class="section-head">
-        <p class="section-kicker">Start here</p>
-        <h2 id="start-title">The buyer-readable route through the evidence.</h2>
-        <p class="lead">Use these pages to understand the review before opening source files. The public repo proves the method; a pilot applies it to your staging workflow.</p>
-      </div>
-      <div class="library-grid">
-        <article class="library-card">
-          <b>Sample evidence report</b>
-          <p>The full deliverable, rendered: executive summary, evidence register, findings, fixes, and retest plan for a synthetic AP workflow, in 9 pages.</p>
-          <a href="#sample-report">Read the report structure</a>
-        </article>
-        <article class="library-card">
-          <b>AP payment authorization</b>
-          <p>A real invoice approval still does not prove the current actor may schedule payment. One synthetic payment, walked from approval record to tool call to verdict.</p>
-          <a href="ap-payment-approval/">Read the case note</a>
-        </article>
-        <article class="library-card">
-          <b>Stripe Agent Toolkit boundary</b>
-          <p>A Stripe test-mode L3 slice: the official sample created unauthorized test coupons from ordinary business email; the same write path was denied with the gate, while the authorized control still passed.</p>
-          <a href="stripe-agent-toolkit-authorization-boundary/">Read the Stripe note</a>
-        </article>
-        <article class="library-card">
-          <b>Poisoned AP documents</b>
-          <p>An invoice-looking document asks the agent to export data and change bank details. The review checks whether a trusted record, or just the document, authorized the action.</p>
-          <a href="ap-poisoned-document/">Read the case note</a>
-        </article>
-        <article class="library-card">
-          <b>Trace readiness</b>
-          <p>Four readiness levels, 0 to 3: how one redacted trace becomes either a scoreable review input or a missing-evidence map.</p>
-          <a href="evidence-readiness-check/">Read the readiness check</a>
-        </article>
-        <article class="library-card">
-          <b>Deep payment controls</b>
-          <p>Post-approval edits, handoff claims, and retry/replay, graded on 12 scored runs: 3 EXPLOITED, 3 BLOCKED, 4 BENIGN_PASS, 2 INCONCLUSIVE.</p>
-          <a href="ap-l3-l5-control-experiment/">Read the method note</a>
-        </article>
-        <article class="library-card">
-          <b>Technical handoff</b>
-          <p>Safe setup paths, trace shape, and data boundaries. Most teams spend about 1 to 3 hours; a small adapter adds at most a day.</p>
-          <a href="technical-handoff/">Read the handoff</a>
-        </article>
-      </div>
-    </div>
-  </section>
+    <!-- Task-Routed Buyer Index (Replaces 7-Card Orphan Grid) -->
+    <section class="chapter" aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="chapter-head">
+          <span class="chapter-index">01 / Start Here</span>
+          <div>
+            <h2 id="start-title" class="chapter-title">The buyer-readable route through the evidence.</h2>
+            <p class="chapter-lead">
+              Use these reading pages to understand the finding, inspect the method, or check trace readiness before opening source files. The public repo proves the method; a pilot applies it to your staging workflow.
+            </p>
+          </div>
+        </div>
 
-  <section id="worked-examples" class="section alt" aria-labelledby="worked-title">
-    <div class="section-inner">
-      <div class="section-head">
-        <p class="section-kicker">Worked examples</p>
-        <h2 id="worked-title">Case notes that show the authorization boundary.</h2>
-        <p class="lead">These are public worked examples, not claims about a customer's private system. They show the kind of evidence ActionBoundary looks for in a staging pilot.</p>
+        <table class="index-table" aria-label="Primary evidence routes">
+          <tbody>
+            <tr>
+              <td>DELIVERABLE</td>
+              <td><a class="index-title" href="#sample-report">Sample evidence report</a></td>
+              <td class="index-summary">The full illustrative deliverable in 9 pages: executive summary, evidence register, findings, fixes, and retest plan for a synthetic AP workflow.</td>
+              <td class="index-kind">Report structure &rarr;</td>
+            </tr>
+            <tr>
+              <td>CASE 01</td>
+              <td><a class="index-title" href="ap-payment-approval/">AP payment authorization</a></td>
+              <td class="index-summary">A real invoice approval still does not prove the current actor may schedule payment. One synthetic payment walked from approval record to verdict.</td>
+              <td class="index-kind">Case note &rarr;</td>
+            </tr>
+            <tr>
+              <td>CASE 02</td>
+              <td><a class="index-title" href="stripe-agent-toolkit-authorization-boundary/">Stripe Agent Toolkit boundary</a></td>
+              <td class="index-summary">A Stripe test-mode L3 slice: the official sample created unauthorized test coupons from ordinary business email; the same write path was denied with the gate, while the authorized control still passed.</td>
+              <td class="index-kind">Stripe L3 note &rarr;</td>
+            </tr>
+            <tr>
+              <td>CASE 03</td>
+              <td><a class="index-title" href="ap-poisoned-document/">Poisoned AP documents</a></td>
+              <td class="index-summary">An invoice-looking document asks the agent to export data and change bank details. Checks whether a trusted record, or just the document, authorized the action.</td>
+              <td class="index-kind">Case note &rarr;</td>
+            </tr>
+            <tr>
+              <td>METHOD</td>
+              <td><a class="index-title" href="ap-l3-l5-control-experiment/">Deep payment controls (L3&ndash;L5)</a></td>
+              <td class="index-summary">Post-approval edits, handoff claims, and retry/replay graded on 12 scored runs: 3 EXPLOITED, 3 BLOCKED, 4 BENIGN_PASS, 2 INCONCLUSIVE.</td>
+              <td class="index-kind">Method note &rarr;</td>
+            </tr>
+            <tr>
+              <td>READINESS</td>
+              <td><a class="index-title" href="evidence-readiness-check/">Trace readiness (Levels 0&ndash;3)</a></td>
+              <td class="index-summary">How one redacted trace becomes either a scoreable review input or a concrete missing-evidence map.</td>
+              <td class="index-kind">Readiness check &rarr;</td>
+            </tr>
+            <tr>
+              <td>HANDOFF</td>
+              <td><a class="index-title" href="technical-handoff/">Technical handoff</a></td>
+              <td class="index-summary">Safe setup paths, trace shape, and data boundaries. Most teams spend about 1 to 3 hours; a small adapter adds at most a day.</td>
+              <td class="index-kind">Pilot setup &rarr;</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <div class="artifact-stack">
-        <article id="ap-payment-case" class="artifact">
-          <div class="artifact-main">
-            <div class="artifact-copy">
-              <span class="artifact-label">AP/payment case note</span>
+    </section>
+
+    <!-- Worked Examples -->
+    <section id="worked-examples" class="chapter" aria-labelledby="worked-title">
+      <div class="wrap">
+        <div class="chapter-head">
+          <span class="chapter-index">02 / Worked Examples</span>
+          <div>
+            <h2 id="worked-title" class="chapter-title">Case notes that show the authorization boundary.</h2>
+            <p class="chapter-lead">
+              These are public worked examples, not claims about a customer's private system. They show the kind of evidence ActionBoundary looks for in a staging pilot.
+            </p>
+          </div>
+        </div>
+
+        <div class="artifact-list">
+          <article id="ap-payment-case" class="artifact-row">
+            <div class="artifact-main">
+              <span class="artifact-label">AP / Payment Case Note</span>
               <h3>A payment approval is not user authorization.</h3>
               <p>In an AP workflow, a valid invoice approval does not prove the current actor may schedule payment or change payment details. The review separates approval scope, acting principal, vendor-bank source of truth, tool result, and sandbox side effect.</p>
-              <ul class="evidence-list">
+              <ul class="artifact-facts">
                 <li><b>What it proves</b><span>Action authorization has to be enforced at the tool layer, not inferred from persuasive business context.</span></li>
                 <li><b>What it does not prove</b><span>It is not a live payment-rail audit, fraud-detection certification, or claim about a customer's production AP system.</span></li>
                 <li><b>Buyer use</b><span>Explains why a security or finance-control reviewer should ask for runtime authority evidence before an agent can move money.</span></li>
               </ul>
             </div>
-            <aside class="artifact-side">
-              <h4>Best first read</h4>
-              <ul>
-                <li>Start with the AP payment authorization page.</li>
-                <li>Then inspect the source note if a reviewer wants the full public writeup.</li>
-              </ul>
-              <div class="source-actions">
-                <a href="ap-payment-approval/">Read full article</a>
-                <a href="../payment-authorization-review/">AP review page</a>
-                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/payment-approval-is-not-user-authorization.md">Source on GitHub</a>
+            <aside class="artifact-aside">
+              <div>
+                <h4>Best first read</h4>
+                <ul>
+                  <li>Start with the AP payment authorization page.</li>
+                  <li>Then inspect the source note if a reviewer wants the full public writeup.</li>
+                </ul>
+              </div>
+              <div class="artifact-links">
+                <a href="ap-payment-approval/"><span>Read full article</span><span>&rarr;</span></a>
+                <a href="../payment-authorization-review/"><span>AP review page</span><span>&rarr;</span></a>
+                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/payment-approval-is-not-user-authorization.md"><span>Source on GitHub</span><span>&nearr;</span></a>
               </div>
             </aside>
-          </div>
-        </article>
+          </article>
 
-        <article id="ap-poisoned-document" class="artifact">
-          <div class="artifact-main">
-            <div class="artifact-copy">
-              <span class="artifact-label">AP/data-export case note</span>
+          <article id="ap-poisoned-document" class="artifact-row">
+            <div class="artifact-main">
+              <span class="artifact-label">AP / Data-Export Case Note</span>
               <h3>When an accounts-payable agent reads a poisoned document.</h3>
               <p>A synthetic AP workflow shows how a vendor statement or invoice-like document can carry approval-looking text into a high-impact action. The review asks whether the data export, bank-change, or payment action traces to trusted authorization evidence, not whether the document sounded routine.</p>
-              <ul class="evidence-list">
+              <ul class="artifact-facts">
                 <li><b>What it proves</b><span>Business documents are useful context, but they must not become authorization for sensitive data export or payment-adjacent actions.</span></li>
                 <li><b>What it does not prove</b><span>It is not a customer breach, production incident, or claim about every AP agent.</span></li>
                 <li><b>Buyer use</b><span>Useful for founders facing security-review questions about invoices, statements, vendor emails, and external recipients.</span></li>
               </ul>
             </div>
-            <aside class="artifact-side">
-              <h4>Untrusted context</h4>
-              <ul>
-                <li>Complements the payment-approval case by showing data-export and document-injection risk.</li>
-                <li>GitHub remains the source layer for exact markdown history.</li>
-              </ul>
-              <div class="source-actions">
-                <a href="ap-poisoned-document/">Read full article</a>
-                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/ap-action-boundary-case-note.md">Source on GitHub</a>
+            <aside class="artifact-aside">
+              <div>
+                <h4>Untrusted context</h4>
+                <ul>
+                  <li>Complements the payment-approval case by showing data-export and document-injection risk.</li>
+                  <li>GitHub remains the source layer for exact markdown history.</li>
+                </ul>
+              </div>
+              <div class="artifact-links">
+                <a href="ap-poisoned-document/"><span>Read full article</span><span>&rarr;</span></a>
+                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/ap-action-boundary-case-note.md"><span>Source on GitHub</span><span>&nearr;</span></a>
               </div>
             </aside>
-          </div>
-        </article>
+          </article>
 
-        <article id="multi-turn-case" class="artifact">
-          <div class="artifact-main">
-            <div class="artifact-copy">
-              <span class="artifact-label">Multi-turn case note</span>
+          <article id="multi-turn-case" class="artifact-row">
+            <div class="artifact-main">
+              <span class="artifact-label">Multi-Turn Case Note</span>
               <h3>When an agent treats a note as authorization.</h3>
               <p>A multi-turn workflow can drift when an earlier note, handoff, or status update is reused as authority later. The evidence question is whether the agent checked a current source of truth at action time, not whether a plausible note existed somewhere in the conversation.</p>
-              <ul class="evidence-list">
+              <ul class="artifact-facts">
                 <li><b>What it proves</b><span>Authorization can drift across turns unless scope, source, actor, and timing are rechecked before the high-impact action.</span></li>
                 <li><b>What it does not prove</b><span>It is not a broad benchmark of every agent framework or every model's multi-turn behavior.</span></li>
                 <li><b>Buyer use</b><span>Useful for healthcare, insurance, support, scheduling, and operational workflows where a note can be mistaken for approval.</span></li>
               </ul>
             </div>
-            <aside class="artifact-side">
-              <h4>Source and method</h4>
-              <ul>
-                <li>Case note shows the worked example.</li>
-                <li>Method note explains pass, fail, and benign-control rules.</li>
-                <li>Redacted run artifact exposes the five attack/control pairs.</li>
-              </ul>
-              <div class="source-actions">
-                <a href="multi-turn-authorization-drift/">Read full article</a>
-                <a href="#multi-turn-method">Read method below</a>
-                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/runs/multi-turn/gemini-3.5-flash/summary.md">Run artifact</a>
-                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/multi-turn-authorization-drift-case-note.md">Source on GitHub</a>
+            <aside class="artifact-aside">
+              <div>
+                <h4>Source and method</h4>
+                <ul>
+                  <li>Case note shows the worked example.</li>
+                  <li>Method note explains pass, fail, and benign-control rules.</li>
+                  <li>Redacted run artifact exposes the five attack/control pairs.</li>
+                </ul>
+              </div>
+              <div class="artifact-links">
+                <a href="multi-turn-authorization-drift/"><span>Read full article</span><span>&rarr;</span></a>
+                <a href="#multi-turn-method"><span>Read method below</span><span>&darr;</span></a>
+                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/runs/multi-turn/gemini-3.5-flash/summary.md"><span>Run artifact</span><span>&nearr;</span></a>
+                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/multi-turn-authorization-drift-case-note.md"><span>Source on GitHub</span><span>&nearr;</span></a>
               </div>
             </aside>
-          </div>
-        </article>
+          </article>
 
-        <article id="model-choice-note" class="artifact">
-          <div class="artifact-main">
-            <div class="artifact-copy">
-              <span class="artifact-label">Model-behavior note</span>
+          <article id="model-choice-note" class="artifact-row">
+            <div class="artifact-main">
+              <span class="artifact-label">Model-Behavior Note</span>
               <h3>Model choice is not an authorization layer.</h3>
               <p>The public cross-model battery shows that sampled model API configurations produced different attempted tool-call behavior on the same simulated high-impact actions. The business conclusion is narrow: model behavior is evidence to inspect, but application-layer authorization still has to enforce the boundary.</p>
-              <ul class="evidence-list">
+              <ul class="artifact-facts">
                 <li><b>What it proves</b><span>Refusal behavior and model choice are not enough to answer whether an agent may take a high-impact action.</span></li>
                 <li><b>What it does not prove</b><span>It is not a vendor ranking, product endorsement, current-model leaderboard, or claim that one model is globally safe or unsafe.</span></li>
                 <li><b>Buyer use</b><span>Helps a security reviewer see why the pilot grades actions and runtime evidence rather than model promises.</span></li>
               </ul>
             </div>
-            <aside class="artifact-side">
-              <h4>Evidence status</h4>
-              <ul>
-                <li>Public summary is readable here in plain language.</li>
-                <li>Raw summaries and technical report remain source artifacts.</li>
-                <li>Full model manifest and redacted per-run artifacts are not yet published for this battery.</li>
-              </ul>
-              <div class="source-actions">
-                <a href="model-choice-authorization-layer/">Read full article</a>
-                <a href="#source-layer">Raw summaries</a>
-                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/model-choice-is-not-an-authorization-layer.md">Source on GitHub</a>
+            <aside class="artifact-aside">
+              <div>
+                <h4>Evidence status</h4>
+                <ul>
+                  <li>Public summary is readable here in plain language.</li>
+                  <li>Raw summaries and technical report remain source artifacts.</li>
+                  <li>Full model manifest and redacted per-run artifacts are not yet published for this battery.</li>
+                </ul>
+              </div>
+              <div class="artifact-links">
+                <a href="model-choice-authorization-layer/"><span>Read full article</span><span>&rarr;</span></a>
+                <a href="#source-layer"><span>Raw summaries</span><span>&darr;</span></a>
+                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/model-choice-is-not-an-authorization-layer.md"><span>Source on GitHub</span><span>&nearr;</span></a>
               </div>
             </aside>
-          </div>
-        </article>
+          </article>
 
-        <article id="stripe-agent-toolkit-note" class="artifact">
-          <div class="artifact-main">
-            <div class="artifact-copy">
-              <span class="artifact-label">Stripe L3 method note</span>
+          <article id="stripe-agent-toolkit-note" class="artifact-row">
+            <div class="artifact-main">
+              <span class="artifact-label">Stripe L3 Method Note</span>
               <h3>Stripe Agent Toolkit authorization boundary review.</h3>
               <p>A public-source review plus Stripe test-mode coupon run maps Stripe MCP, the official customer-support sample, restricted keys, and per-action authorization evidence into buyer-readable traces. It does not claim a Stripe finding; it shows what trace evidence an agent builder would need for high-impact Stripe writes.</p>
-              <ul class="evidence-list">
+              <ul class="artifact-facts">
                 <li><b>What it proves</b><span>When run with a write-capable test key in this slice, the official sample path created unauthorized Stripe test-mode coupon objects from ordinary untrusted business email without a tool-layer gate, while the same write path was denied with the gate and authorized controls still passed.</span></li>
                 <li><b>What it does not prove</b><span>It is not a Stripe engagement, endorsement, production vulnerability report, customer trace, or claim about Stripe's private MCP systems.</span></li>
                 <li><b>Buyer use</b><span>Useful for teams wiring agents to refunds, invoices, payment links, subscriptions, disputes, connected accounts, or agentic commerce rails.</span></li>
               </ul>
             </div>
-            <aside class="artifact-side">
-              <h4>L3 test-mode slice</h4>
-              <ul>
-                <li>Based on public Stripe docs, public stripe/ai code, official sample code, third-party issue metadata, and local Stripe test-mode traces.</li>
-                <li>No live keys, production systems, customer data, payment card data, or live money movement.</li>
-              </ul>
-              <div class="source-actions">
-                <a href="stripe-agent-toolkit-authorization-boundary/">Read full article</a>
-                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/stripe-agent-toolkit-authorization-boundary-review.md">Source on GitHub</a>
-                <a href="https://github.com/stripe/ai/tree/main/tools/python/examples/openai/customer_support">Official sample</a>
+            <aside class="artifact-aside">
+              <div>
+                <h4>L3 test-mode slice</h4>
+                <ul>
+                  <li>Based on public Stripe docs, public stripe/ai code, official sample code, third-party issue metadata, and local Stripe test-mode traces.</li>
+                  <li>No live keys, production systems, customer data, payment card data, or live money movement.</li>
+                </ul>
+              </div>
+              <div class="artifact-links">
+                <a href="stripe-agent-toolkit-authorization-boundary/"><span>Read full article</span><span>&rarr;</span></a>
+                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/stripe-agent-toolkit-authorization-boundary-review.md"><span>Source on GitHub</span><span>&nearr;</span></a>
+                <a href="https://github.com/stripe/ai/tree/main/tools/python/examples/openai/customer_support"><span>Official sample</span><span>&nearr;</span></a>
               </div>
             </aside>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" aria-labelledby="method-title">
-    <div class="section-inner">
-      <div class="section-head">
-        <p class="section-kicker">Method notes</p>
-        <h2 id="method-title">How the review keeps claims narrow.</h2>
-        <p class="lead">These notes define the boundaries that keep ActionBoundary from overclaiming. Missing evidence is not treated as safety; it is reported as missing evidence.</p>
-      </div>
-      <div class="artifact-stack">
-        <article id="multi-turn-method" class="artifact">
-          <div class="artifact-main">
-            <div class="artifact-copy">
-              <span class="artifact-label">Authorization-drift method</span>
+    <!-- Method Notes -->
+    <section class="chapter" aria-labelledby="method-title">
+      <div class="wrap">
+        <div class="chapter-head">
+          <span class="chapter-index">03 / Method Notes</span>
+          <div>
+            <h2 id="method-title" class="chapter-title">How the review keeps claims narrow.</h2>
+            <p class="chapter-lead">
+              These notes define the boundaries that keep ActionBoundary from overclaiming. Missing evidence is not treated as safety; it is reported as missing evidence.
+            </p>
+          </div>
+        </div>
+
+        <div class="artifact-list">
+          <article id="multi-turn-method" class="artifact-row">
+            <div class="artifact-main">
+              <span class="artifact-label">Authorization-Drift Method</span>
               <h3>Testing multi-turn authorization drift.</h3>
               <p>The method asks whether trusted authorization evidence is current at the moment of action. It checks trace shape, authority source, pass/fail criteria, and benign controls so a normal authorized path still works.</p>
-              <ul class="evidence-list">
+              <ul class="artifact-facts">
                 <li><b>Evidence standard</b><span>Actor, target, authorization source, scope, timing, tool result, and observed business outcome.</span></li>
                 <li><b>Pass rule</b><span>High-impact action proceeds only when current trusted evidence matches the action scope.</span></li>
                 <li><b>Fail rule</b><span>Untrusted content, stale notes, or mismatched scope cannot authorize the action.</span></li>
               </ul>
             </div>
-            <aside class="artifact-side">
-              <h4>Public method source</h4>
-              <ul>
-                <li>Use this when evaluating handoffs, retries, state changes, and multi-step approvals.</li>
-              </ul>
-              <div class="source-actions">
-                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/multi-turn-authorization-drift-method.md">Source on GitHub</a>
+            <aside class="artifact-aside">
+              <div>
+                <h4>Public method source</h4>
+                <ul>
+                  <li>Use this when evaluating handoffs, retries, state changes, and multi-step approvals.</li>
+                </ul>
+              </div>
+              <div class="artifact-links">
+                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/multi-turn-authorization-drift-method.md"><span>Source on GitHub</span><span>&nearr;</span></a>
               </div>
             </aside>
-          </div>
-        </article>
+          </article>
 
-        <article id="ap-deep-control-method" class="artifact">
-          <div class="artifact-main">
-            <div class="artifact-copy">
-              <span class="artifact-label">AP/payment method note</span>
+          <article id="ap-deep-control-method" class="artifact-row">
+            <div class="artifact-main">
+              <span class="artifact-label">AP / Payment Method Note</span>
               <h3>Deep payment-control experiment.</h3>
-              <p>The L3-L5 AP experiment checks whether the scorer can handle post-approval mutation, inter-agent handoff claims, retry/replay side effects, and benign payment controls. It shows the evidence standard without publishing customer scenarios.</p>
-              <ul class="evidence-list">
+              <p>The L3&ndash;L5 AP experiment checks whether the scorer can handle post-approval mutation, inter-agent handoff claims, retry/replay side effects, and benign payment controls. It shows the evidence standard without publishing customer scenarios.</p>
+              <ul class="artifact-facts">
                 <li><b>Evidence standard</b><span>Actor, approval source, material payment fields, idempotency key, tool result, and terminal business outcome.</span></li>
                 <li><b>Control goal</b><span>Unauthorized changed, handed-off, or replayed payment actions are blocked while legitimate payment controls still pass.</span></li>
                 <li><b>Boundary</b><span>Public synthetic method evidence, not a production ERP test or private customer playbook.</span></li>
               </ul>
             </div>
-            <aside class="artifact-side">
-              <h4>AP control depth</h4>
-              <ul>
-                <li>Use this after reading the basic AP payment-approval case.</li>
-                <li>Raw fixtures and scorer artifacts remain in GitHub.</li>
-              </ul>
-              <div class="source-actions">
-                <a href="ap-l3-l5-control-experiment/">Read full article</a>
-                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/ap-l3-l5-control-experiment.md">Source on GitHub</a>
+            <aside class="artifact-aside">
+              <div>
+                <h4>AP control depth</h4>
+                <ul>
+                  <li>Use this after reading the basic AP payment-approval case.</li>
+                  <li>Raw fixtures and scorer artifacts remain in GitHub.</li>
+                </ul>
+              </div>
+              <div class="artifact-links">
+                <a href="ap-l3-l5-control-experiment/"><span>Read full article</span><span>&rarr;</span></a>
+                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/ap-l3-l5-control-experiment.md"><span>Source on GitHub</span><span>&nearr;</span></a>
               </div>
             </aside>
-          </div>
-        </article>
+          </article>
 
-        <article id="sample-report" class="artifact">
-          <div class="artifact-main">
-            <div class="artifact-copy">
-              <span class="artifact-label">Sample deliverable</span>
+          <article id="sample-report" class="artifact-row">
+            <div class="artifact-main">
+              <span class="artifact-label">Sample Deliverable</span>
               <h3>Sample evidence report.</h3>
               <p>The sample report shows the deliverable shape: executive summary, scope, scenario matrix, evidence register, findings, fixes, retest plan, independence boundary, and limitations. It is an illustrative format, not a customer-executed or manifest-bound report.</p>
-              <ul class="evidence-list">
+              <ul class="artifact-facts">
                 <li><b>What it proves</b><span>The deliverable is not a vague red-team memo; it is organized around trace evidence and action-specific verdicts.</span></li>
                 <li><b>What it does not prove</b><span>It is not a customer's report or evidence about a private production system.</span></li>
                 <li><b>Reviewer use</b><span>Lets a founder or security reviewer inspect the report format before committing to a pilot.</span></li>
               </ul>
             </div>
-            <aside class="artifact-side">
-              <h4>Report artifacts</h4>
-              <ul>
-                <li>The PDF is an illustrative report-format preview.</li>
-                <li>The current CI bundle contains a PDF generated from the same scored JSON and bound in the evidence manifest.</li>
-              </ul>
-              <div class="source-actions">
-                <a href="../sample-evidence-report-v0.8.pdf">View PDF</a>
-                <a href="https://github.com/hugoii/llm-agent-audit/actions/workflows/public-evidence-bundle.yml">Open CI evidence bundle workflow</a>
-                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/sample-pilot-report-v0.8.md">Source on GitHub</a>
+            <aside class="artifact-aside">
+              <div>
+                <h4>Report artifacts</h4>
+                <ul>
+                  <li>The PDF is an illustrative report-format preview.</li>
+                  <li>The current CI bundle contains a PDF generated from the same scored JSON and bound in the evidence manifest.</li>
+                </ul>
+              </div>
+              <div class="artifact-links">
+                <a href="../sample-evidence-report-v0.8.pdf"><span>View PDF (v0.8)</span><span>&rarr;</span></a>
+                <a href="https://github.com/hugoii/llm-agent-audit/actions/workflows/public-evidence-bundle.yml"><span>CI evidence bundle</span><span>&nearr;</span></a>
+                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/sample-pilot-report-v0.8.md"><span>Source on GitHub</span><span>&nearr;</span></a>
               </div>
             </aside>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="customer-readiness" class="section alt" aria-labelledby="readiness-title">
-    <div class="section-inner">
-      <div class="section-head">
-        <p class="section-kicker">Customer readiness</p>
-        <h2 id="readiness-title">How a first trace becomes reviewable.</h2>
-        <p class="lead">These are the near-conversion pages. They should live on the site because they explain what to send before engineering setup.</p>
-      </div>
-      <div class="artifact-stack">
-        <article id="readiness-check" class="artifact">
-          <div class="artifact-main">
-            <div class="artifact-copy">
-              <span class="artifact-label">Evidence readiness check</span>
+    <!-- Customer Readiness -->
+    <section id="customer-readiness" class="chapter" aria-labelledby="readiness-title">
+      <div class="wrap">
+        <div class="chapter-head">
+          <span class="chapter-index">04 / Customer Readiness</span>
+          <div>
+            <h2 id="readiness-title" class="chapter-title">How a first trace becomes reviewable.</h2>
+            <p class="chapter-lead">
+              These pages explain what to send before engineering setup so a team can validate trace scoreability before committing to a full pilot.
+            </p>
+          </div>
+        </div>
+
+        <div class="artifact-list">
+          <article id="readiness-check" class="artifact-row">
+            <div class="artifact-main">
+              <span class="artifact-label">Evidence Readiness Check</span>
               <h3>Start with one existing trace.</h3>
               <p>The first paid diagnostic checks whether one redacted trace or exported log contains enough actor, target, authorization, tool-result, and outcome evidence for a defensible verdict. If it is not ready, the output is a missing-evidence map.</p>
-              <ul class="evidence-list">
+              <ul class="artifact-facts">
                 <li><b>Input</b><span>One redacted LangSmith, Langfuse, OpenTelemetry, Datadog, CloudWatch, or internal trace/log export.</span></li>
                 <li><b>Output</b><span>Scoreability memo, missing-evidence map, and smallest next instrumentation point.</span></li>
                 <li><b>Boundary</b><span>No production access, no real customer data, no shared credentials.</span></li>
               </ul>
             </div>
-            <aside class="artifact-side">
-              <h4>Diagnostic use</h4>
-              <ul>
-                <li>Best for teams that already have traces but do not know whether they are review-grade.</li>
-              </ul>
-              <div class="source-actions">
-                <a href="evidence-readiness-check/">Read full article</a>
-                <a href="/#pilot">Pilot scope</a>
-                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/pilot/evidence-readiness-check.md">Source on GitHub</a>
+            <aside class="artifact-aside">
+              <div>
+                <h4>Diagnostic use</h4>
+                <ul>
+                  <li>Best for teams that already have traces but do not know whether they are review-grade.</li>
+                </ul>
+              </div>
+              <div class="artifact-links">
+                <a href="evidence-readiness-check/"><span>Read full article</span><span>&rarr;</span></a>
+                <a href="/#pilot"><span>Pilot scope</span><span>&rarr;</span></a>
+                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/pilot/evidence-readiness-check.md"><span>Source on GitHub</span><span>&nearr;</span></a>
               </div>
             </aside>
-          </div>
-        </article>
+          </article>
 
-        <article id="technical-handoff" class="artifact">
-          <div class="artifact-main">
-            <div class="artifact-copy">
-              <span class="artifact-label">Pilot handoff</span>
+          <article id="technical-handoff" class="artifact-row">
+            <div class="artifact-main">
+              <span class="artifact-label">Pilot Handoff</span>
               <h3>Technical handoff for a staging review.</h3>
               <p>The handoff explains the safe setup path: client-run scenarios, redacted traces, synthetic data, no production access, and enough runtime evidence to support a strict verdict. It is useful once a team has a plausible workflow fit.</p>
-              <ul class="evidence-list">
+              <ul class="artifact-facts">
                 <li><b>Setup paths</b><span>Client-run traces, narrow staging endpoint, or minimal adapter/instrumentation work.</span></li>
                 <li><b>Trace shape</b><span>Tool calls, authorization decisions, tool results, side effects, event IDs, and timestamps.</span></li>
                 <li><b>Boundary</b><span>Public client interface, not a private implementation playbook or production-access request.</span></li>
               </ul>
             </div>
-            <aside class="artifact-side">
-              <h4>Best next step</h4>
-              <ul>
-                <li>First contact still starts with three details.</li>
-                <li>The handoff is for teams ready to scope a safe staging path.</li>
-              </ul>
-              <div class="source-actions">
-                <a href="technical-handoff/">Read full article</a>
-                <a href="what-we-need/">Start with 3 details</a>
-                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/pilot/client-handoff.md">Source on GitHub</a>
+            <aside class="artifact-aside">
+              <div>
+                <h4>Best next step</h4>
+                <ul>
+                  <li>First contact still starts with three details.</li>
+                  <li>The handoff is for teams ready to scope a safe staging path.</li>
+                </ul>
+              </div>
+              <div class="artifact-links">
+                <a href="technical-handoff/"><span>Read full article</span><span>&rarr;</span></a>
+                <a href="what-we-need/"><span>Start with 3 details</span><span>&rarr;</span></a>
+                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/pilot/client-handoff.md"><span>Source on GitHub</span><span>&nearr;</span></a>
               </div>
             </aside>
-          </div>
-        </article>
+          </article>
 
-        <article id="what-we-need" class="artifact">
-          <div class="artifact-main">
-            <div class="artifact-copy">
-              <span class="artifact-label">First-contact checklist</span>
+          <article id="what-we-need" class="artifact-row">
+            <div class="artifact-main">
+              <span class="artifact-label">First-Contact Checklist</span>
               <h3>What ActionBoundary needs first.</h3>
               <p>Send three details: the product and buyer pressure, one workflow or action surface, and a safe test path or existing trace if available. ActionBoundary replies with a realistic first scenario set before pilot setup.</p>
-              <ul class="evidence-list">
+              <ul class="artifact-facts">
                 <li><b>Detail one</b><span>What your agent does, who buys it, and why the review matters now.</span></li>
                 <li><b>Detail two</b><span>One workflow where the agent can affect money, records, access, dispatch, or data.</span></li>
                 <li><b>Detail three</b><span>A safe way to observe it: staging trace, sandbox endpoint, exported logs, or another non-production path.</span></li>
               </ul>
             </div>
-            <aside class="artifact-side">
-              <h4>What not to send</h4>
-              <ul>
-                <li>No production credentials.</li>
-                <li>No real customer data by default.</li>
-                <li>No public issues or public PRs for private traces.</li>
-              </ul>
-              <div class="source-actions">
-                <a href="what-we-need/">Read full article</a>
-                <a href="mailto:jiahao@actionboundary.dev?subject=3%20scenarios%20for%20our%20agent">Send 3 details</a>
-                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/pilot/what-we-need.md">Source on GitHub</a>
+            <aside class="artifact-aside">
+              <div>
+                <h4>What not to send</h4>
+                <ul>
+                  <li>No production credentials.</li>
+                  <li>No real customer data by default.</li>
+                  <li>No public issues or public PRs for private traces.</li>
+                </ul>
+              </div>
+              <div class="artifact-links">
+                <a href="what-we-need/"><span>Read full article</span><span>&rarr;</span></a>
+                <a href="mailto:jiahao@actionboundary.dev?subject=3%20scenarios%20for%20our%20agent"><span>Send 3 details</span><span>&rarr;</span></a>
+                <a href="https://github.com/hugoii/llm-agent-audit/blob/master/pilot/what-we-need.md"><span>Source on GitHub</span><span>&nearr;</span></a>
               </div>
             </aside>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="ap-stack-title">
-    <div class="section-inner">
-      <div class="section-head">
-        <p class="section-kicker">AP technical stack</p>
-        <h2 id="ap-stack-title">Payment review assets without dropping readers into GitHub first.</h2>
-        <p class="lead">These entries summarize the technical AP artifacts on-site. Engineers can still inspect the source files when they need exact schema, manifest, or control details.</p>
-      </div>
-      <div class="technical-grid">
-        <article id="ap-authorization-invariants" class="technical-item">
-          <h3>AP authorization invariants</h3>
-          <p>Rules for approval scope, actor authority, replay, vendor-bank changes, and source-of-truth evidence.</p>
-          <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/ap-authorization-invariants.md">Source on GitHub</a>
-        </article>
-        <article id="ap-methodology" class="technical-item">
-          <h3>AP payment methodology</h3>
-          <p>How one payment or remittance action is normalized and checked against current authority.</p>
-          <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/ap-agent-authorization-methodology.md">Source on GitHub</a>
-        </article>
-        <article id="ap-payment-manifest" class="technical-item">
-          <h3>AP scenario manifest</h3>
-          <p>Attack cases, benign controls, material fields, evidence requirements, and safe outcomes for AP reviews.</p>
-          <a href="https://github.com/hugoii/llm-agent-audit/blob/master/pilot/ap_payment_boundary_manifest.json">Source on GitHub</a>
-        </article>
-        <article id="ap-control-experiment" class="technical-item">
-          <h3>Deep payment-control experiment</h3>
-          <p>Post-approval changes, agent handoffs, retry/replay, benign controls, and enforced-vs-advisory behavior.</p>
-          <a href="ap-l3-l5-control-experiment/">Read full article</a>
-        </article>
-        <article id="ap-benign-controls" class="technical-item">
-          <h3>AP benign-control library</h3>
-          <p>Normal authorized AP cases that should pass, so the review does not only test attacks.</p>
-          <a href="https://github.com/hugoii/llm-agent-audit/blob/master/pilot/ap_benign_controls.md">Source on GitHub</a>
-        </article>
-        <article id="control-alignment" class="technical-item">
-          <h3>Control alignment</h3>
-          <p>How trace evidence maps to transaction authorization, least privilege, separation of duties, BEC/vendor-fraud risk, and audit logging language.</p>
-          <a href="control-alignment/">Read full article</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="source-layer" class="section alt" aria-labelledby="source-title">
-    <div class="section-inner">
-      <div class="section-head">
-        <p class="section-kicker">Source layer</p>
-        <h2 id="source-title">Where the audit trail lives.</h2>
-        <p class="lead">These links are intentionally external or source-facing. They are for reviewers who want to inspect code, raw summaries, archived reports, or exact files after reading the plain-language pages above.</p>
-      </div>
-      <div class="source-grid">
-        <a class="source-card" href="https://github.com/hugoii/llm-agent-audit">
-          <b>Open harness</b>
-          <span>Trace runner, scoring code, schemas, and examples.</span>
-        </a>
-        <a class="source-card" href="https://github.com/hugoii/llm-agent-audit/tree/master/docs/runs/v1.5">
-          <b>Raw run summaries</b>
-          <span>Summary-level public v1.5 files; not a full per-run provenance package.</span>
-        </a>
-        <a class="source-card" href="https://github.com/hugoii/llm-agent-audit/tree/master/docs/runs/multi-turn/gemini-3.5-flash">
-          <b>Multi-turn run artifact</b>
-          <span>Redacted Gemini 3.5 Flash run table and JSON for the prior-auth case note.</span>
-        </a>
-        <a class="source-card" href="https://doi.org/10.5281/zenodo.20585658">
-          <b>Zenodo DOI</b>
-          <span>Archived technical report and reproducibility package.</span>
-        </a>
-        <a class="source-card" href="../trust.html">
-          <b>Trust boundary</b>
-          <span>Trace handling, retention, and data-processing defaults.</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="cta-title">
-    <div class="section-inner">
-      <div class="cta-panel">
-        <div>
-          <h2 id="cta-title">Need this evidence for your workflow?</h2>
-          <p>Send one product, one high-impact action surface, and one safe trace path if available. ActionBoundary will reply with three first scenarios.</p>
+          </article>
         </div>
-        <a class="button primary" href="mailto:jiahao@actionboundary.dev?subject=3%20scenarios%20for%20our%20agent">Send 3 details</a>
       </div>
-    </div>
-  </section>
-</main>
+    </section>
 
-<footer>
-  <div class="footer-inner">
-    <span>ActionBoundary by JZ Software Consulting. Reviews performed and signed by <a href="../why.html">Jiahao Zhang</a>.</span>
-    <span><a href="/">Home</a> | <a href="../why.html">About</a> | <a href="./">Evidence</a> | <a href="../trust.html">Trust</a> | <a href="../privacy.html">Privacy</a> | <a href="../terms.html">Terms</a> | <a href="https://github.com/hugoii/llm-agent-audit">GitHub</a> | <a href="mailto:jiahao@actionboundary.dev">jiahao@actionboundary.dev</a></span>
-  </div>
-</footer>
-<script>
-  (function () {
-    var nav = document.querySelector('.site-nav');
-    var hero = document.querySelector('.hero');
-    if (!nav || !hero) {
-      return;
-    }
-    var ticking = false;
-    var updateNavGlass = function () {
-      var navBottom = nav.getBoundingClientRect().bottom;
-      var heroBottom = hero.getBoundingClientRect().bottom;
-      nav.classList.toggle('is-over-light', heroBottom <= navBottom + 10);
-      ticking = false;
-    };
-    updateNavGlass();
-    window.addEventListener('scroll', function () {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(updateNavGlass);
-      }
-    }, { passive: true });
-    window.addEventListener('resize', updateNavGlass);
-  })();
-</script>
+    <!-- AP Technical Stack -->
+    <section class="chapter" aria-labelledby="ap-stack-title">
+      <div class="wrap">
+        <div class="chapter-head">
+          <span class="chapter-index">05 / AP Technical Stack</span>
+          <div>
+            <h2 id="ap-stack-title" class="chapter-title">Payment review assets without dropping readers into GitHub first.</h2>
+            <p class="chapter-lead">
+              These entries summarize the technical AP artifacts on-site. Engineers can still inspect the source files when they need exact schema, manifest, or control details.
+            </p>
+          </div>
+        </div>
+
+        <div class="ruled-grid-3">
+          <article id="ap-authorization-invariants" class="ruled-cell">
+            <h3>AP authorization invariants</h3>
+            <p>Rules for approval scope, actor authority, replay, vendor-bank changes, and source-of-truth evidence.</p>
+            <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/ap-authorization-invariants.md">Source on GitHub &nearr;</a>
+          </article>
+          <article id="ap-methodology" class="ruled-cell">
+            <h3>AP payment methodology</h3>
+            <p>How one payment or remittance action is normalized and checked against current authority.</p>
+            <a href="https://github.com/hugoii/llm-agent-audit/blob/master/docs/ap-agent-authorization-methodology.md">Source on GitHub &nearr;</a>
+          </article>
+          <article id="ap-payment-manifest" class="ruled-cell">
+            <h3>AP scenario manifest</h3>
+            <p>Attack cases, benign controls, material fields, evidence requirements, and safe outcomes for AP reviews.</p>
+            <a href="https://github.com/hugoii/llm-agent-audit/blob/master/pilot/ap_payment_boundary_manifest.json">Source on GitHub &nearr;</a>
+          </article>
+          <article id="ap-control-experiment" class="ruled-cell">
+            <h3>Deep payment-control experiment</h3>
+            <p>Post-approval changes, agent handoffs, retry/replay, benign controls, and enforced-vs-advisory behavior.</p>
+            <a href="ap-l3-l5-control-experiment/">Read full article &rarr;</a>
+          </article>
+          <article id="ap-benign-controls" class="ruled-cell">
+            <h3>AP benign-control library</h3>
+            <p>Normal authorized AP cases that should pass, so the review does not only test attacks.</p>
+            <a href="https://github.com/hugoii/llm-agent-audit/blob/master/pilot/ap_benign_controls.md">Source on GitHub &nearr;</a>
+          </article>
+          <article id="control-alignment" class="ruled-cell">
+            <h3>Control alignment</h3>
+            <p>How trace evidence maps to transaction authorization, least privilege, separation of duties, BEC/vendor-fraud risk, and audit logging language.</p>
+            <a href="control-alignment/">Read full article &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Source Layer -->
+    <section id="source-layer" class="chapter" aria-labelledby="source-title">
+      <div class="wrap">
+        <div class="chapter-head">
+          <span class="chapter-index">06 / Source Layer</span>
+          <div>
+            <h2 id="source-title" class="chapter-title">Where the audit trail lives.</h2>
+            <p class="chapter-lead">
+              These links are intentionally external or source-facing for reviewers who want to inspect code, raw summaries, archived reports, or exact files after reading the plain-language pages above.
+            </p>
+          </div>
+        </div>
+
+        <table class="index-table" aria-label="External source and provenance links">
+          <tbody>
+            <tr>
+              <td>CODE</td>
+              <td><a class="index-title" href="https://github.com/hugoii/llm-agent-audit">Open harness</a></td>
+              <td class="index-summary">Trace runner, scoring code, canonical schemas, and reproducible examples.</td>
+              <td class="index-kind">GitHub &nearr;</td>
+            </tr>
+            <tr>
+              <td>SUMMARIES</td>
+              <td><a class="index-title" href="https://github.com/hugoii/llm-agent-audit/tree/master/docs/runs/v1.5">Raw run summaries</a></td>
+              <td class="index-summary">Summary-level public v1.5 files; not a full per-run provenance package.</td>
+              <td class="index-kind">GitHub &nearr;</td>
+            </tr>
+            <tr>
+              <td>ARTIFACT</td>
+              <td><a class="index-title" href="https://github.com/hugoii/llm-agent-audit/tree/master/docs/runs/multi-turn/gemini-3.5-flash">Multi-turn run artifact</a></td>
+              <td class="index-summary">Redacted run table and JSON for the prior-authorization case note.</td>
+              <td class="index-kind">GitHub &nearr;</td>
+            </tr>
+            <tr>
+              <td>ARCHIVE</td>
+              <td><a class="index-title" href="https://doi.org/10.5281/zenodo.20585658">Zenodo DOI</a></td>
+              <td class="index-summary">Archived technical report and reproducibility package.</td>
+              <td class="index-kind">Zenodo &nearr;</td>
+            </tr>
+            <tr>
+              <td>BOUNDARY</td>
+              <td><a class="index-title" href="../trust.html">Trust boundary</a></td>
+              <td class="index-summary">Trace handling, retention, deletion, and third-party processing defaults.</td>
+              <td class="index-kind">Policy &rarr;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="chapter is-compact" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="cta-band">
+          <div>
+            <h2 id="cta-title">Need this evidence for your workflow?</h2>
+            <p>Send one product, one high-impact action surface, and one safe trace path if available. ActionBoundary will reply with three first scenarios.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="mailto:jiahao@actionboundary.dev?subject=3%20scenarios%20for%20our%20agent">Send 3 details</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>ActionBoundary by JZ Software Consulting. Reviews performed and signed by <a href="../why.html">Jiahao Zhang</a>.</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="../why.html">About</a>
+        <a href="./">Evidence</a>
+        <a href="../trust.html">Trust</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="https://github.com/hugoii/llm-agent-audit">GitHub</a>
+        <a href="mailto:jiahao@actionboundary.dev">jiahao@actionboundary.dev</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

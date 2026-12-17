@@ -1,1295 +1,316 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About ActionBoundary | Agent Authorization Review</title>
-<meta name="description" content="Why ActionBoundary exists, how the review lens works, and how the company keeps agent authorization reviews bounded, evidence-backed, and accountable.">
-<link rel="canonical" href="https://actionboundary.dev/why.html">
-<meta property="og:type" content="article">
-<meta property="og:title" content="About ActionBoundary">
-<meta property="og:description" content="A company-run, method-driven review practice for the moment AI agents cross from language into high-impact business action.">
-<meta property="og:url" content="https://actionboundary.dev/why.html">
-<meta property="og:image" content="https://actionboundary.dev/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<style>
-  :root {
-    --ink: #161719;
-    --muted: #626a75;
-    --paper: #f7f8fa;
-    --white: #ffffff;
-    --line: #dbe1e8;
-    --line-strong: #b8c1cc;
-    --teal: #0f766e;
-    --teal-dark: #0b4f4a;
-    --teal-soft: #e7f5f3;
-    --charcoal: #151619;
-    --charcoal-2: #202227;
-    --hero-muted: #aeb8c5;
-    --hero-button-hover: #d8efec;
-    --lead: #3e454d;
-    --body-strong: #313840;
-    --teal-wash: #49b9a91f;
-    --shadow: 0 8px 14px rgba(16, 24, 40, 0.10);
-    --shadow-soft: 0 2px 8px rgba(16, 24, 40, 0.08);
-    --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
-    --max: 1180px;
-    --nav-max: 1280px;
-    --readable: 820px;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    overflow-x: hidden;
-  }
-
-  body {
-    margin: 0;
-    color: var(--ink);
-    background: var(--paper);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-  }
-
-  a {
-    color: var(--teal-dark);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-  }
-
-  a:hover {
-    color: var(--teal);
-  }
-
-  a:focus-visible {
-    outline: 2px solid rgba(15, 118, 110, 0.42);
-    outline-offset: 4px;
-    border-radius: 4px;
-  }
-
-  img {
-    max-width: 100%;
-    height: auto;
-  }
-
-  .site-nav {
-    --nav-ink: #f6f8f9;
-    --nav-muted: rgba(215, 226, 229, 0.74);
-    --nav-link: rgba(246, 248, 249, 0.78);
-    --nav-link-hover: #ffffff;
-    position: fixed;
-    top: 12px;
-    left: 12px;
-    right: 12px;
-    z-index: 100;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 8px;
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.055)),
-      linear-gradient(180deg, rgba(18, 22, 26, 0.42), rgba(18, 22, 26, 0.30));
-    box-shadow:
-      0 8px 18px rgba(0, 0, 0, 0.18),
-      inset 0 1px 0 rgba(255, 255, 255, 0.28),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.06);
-    -webkit-backdrop-filter: blur(26px) saturate(170%);
-    backdrop-filter: blur(26px) saturate(170%);
-    transition:
-      background-color 220ms var(--ease-out-quint),
-      background 220ms var(--ease-out-quint),
-      border-color 220ms var(--ease-out-quint),
-      box-shadow 220ms var(--ease-out-quint);
-  }
-
-  .site-nav.is-over-light {
-    --nav-ink: var(--ink);
-    --nav-muted: var(--muted);
-    --nav-link: rgba(22, 23, 25, 0.78);
-    --nav-link-hover: var(--teal-dark);
-    border-color: rgba(15, 118, 110, 0.18);
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.36)),
-      linear-gradient(110deg, rgba(231, 245, 243, 0.26), rgba(255, 255, 255, 0.12));
-    box-shadow:
-      0 8px 18px rgba(16, 24, 40, 0.10),
-      inset 0 1px 0 rgba(255, 255, 255, 0.72),
-      inset 0 -1px 0 rgba(15, 118, 110, 0.08);
-  }
-
-  .site-nav::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    border-radius: inherit;
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.24), transparent 46%),
-      linear-gradient(100deg, transparent 8%, rgba(255, 255, 255, 0.12) 34%, transparent 58%);
-    opacity: 0.76;
-    transition: opacity 220ms var(--ease-out-quint), background 220ms var(--ease-out-quint);
-  }
-
-  .site-nav.is-over-light::after {
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.56), transparent 50%),
-      linear-gradient(100deg, transparent 6%, rgba(255, 255, 255, 0.28) 32%, transparent 58%);
-    opacity: 0.9;
-  }
-
-  .nav-inner {
-    position: relative;
-    z-index: 1;
-    max-width: var(--nav-max);
-    margin: 0 auto;
-    padding: 13px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-  }
-
-  .brand {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
-    color: var(--nav-ink);
-    text-decoration: none;
-    min-width: 0;
-    transition: color 220ms var(--ease-out-quint);
-  }
-
-  .brand-mark {
-    width: 30px;
-    height: 30px;
-    flex: 0 0 auto;
-    border-radius: 8px;
-  }
-
-  .brand-copy {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-
-  .brand strong {
-    font-size: 1.02rem;
-    line-height: 1.1;
-    letter-spacing: 0;
-  }
-
-  .brand-subtitle {
-    color: var(--nav-muted);
-    font-size: 0.78rem;
-    line-height: 1.25;
-    margin-top: 3px;
-    transition: color 220ms var(--ease-out-quint);
-  }
-
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    font-size: 0.92rem;
-    white-space: nowrap;
-  }
-
-  .nav-links a {
-    color: var(--nav-link);
-    text-decoration: none;
-    transition: color 160ms var(--ease-out-quint), opacity 160ms var(--ease-out-quint);
-  }
-
-  .nav-links a:hover {
-    color: var(--nav-link-hover);
-  }
-
-  .nav-dropdown {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .nav-dropdown-trigger {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .nav-dropdown-trigger span {
-    color: rgba(154, 215, 207, 0.86);
-    font-size: 0.72rem;
-    line-height: 1;
-  }
-
-  .nav-dropdown-panel {
-    position: absolute;
-    top: calc(100% + 14px);
-    left: -16px;
-    z-index: 120;
-    width: min(420px, calc(100vw - 32px));
-    padding: 10px;
-    border: 1px solid rgba(154, 215, 207, 0.24);
-    border-radius: 8px;
-    background:
-      radial-gradient(circle at 18% 0%, rgba(73, 185, 169, 0.12), transparent 34%),
-      linear-gradient(145deg, #20252b, #111317);
-    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.34);
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(6px);
-    visibility: hidden;
-    white-space: normal;
-    transition:
-      opacity 160ms var(--ease-out-quint),
-      transform 160ms var(--ease-out-quint),
-      visibility 160ms var(--ease-out-quint);
-  }
-
-  .about-menu .nav-dropdown-panel {
-    left: auto;
-    right: -16px;
-    width: min(360px, calc(100vw - 32px));
-  }
-
-  .nav-dropdown:hover .nav-dropdown-panel,
-  .nav-dropdown:focus-within .nav-dropdown-panel {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0);
-    visibility: visible;
-  }
-
-  .nav-dropdown-panel::before {
-    content: "";
-    position: absolute;
-    left: 18px;
-    right: 18px;
-    top: -15px;
-    height: 15px;
-  }
-
-  .nav-dropdown-panel .nav-path {
-    display: block;
-    padding: 12px;
-    border-radius: 8px;
-    color: #c5ced8;
-    text-decoration: none;
-  }
-
-  .nav-dropdown-panel .nav-path:hover,
-  .nav-dropdown-panel .nav-path:focus-visible {
-    background: rgba(154, 215, 207, 0.10);
-    color: #c5ced8;
-  }
-
-  .nav-path strong {
-    display: block;
-    color: #f7fbfb;
-    font-size: 0.94rem;
-    line-height: 1.2;
-  }
-
-  .nav-path span {
-    display: block;
-    color: #c5ced8;
-    font-size: 0.82rem;
-    line-height: 1.38;
-    margin-top: 4px;
-  }
-
-  .nav-path-featured {
-    border: 1px solid rgba(154, 215, 207, 0.24);
-    background: rgba(15, 118, 110, 0.18);
-  }
-
-  .nav-cta {
-    padding: 8px 12px;
-    border: 1px solid rgba(154, 215, 207, 0.36);
-    border-radius: 8px;
-    color: #ffffff !important;
-    background: rgba(11, 79, 74, 0.88);
-  }
-
-  .hero {
-    background:
-      radial-gradient(circle at 18% 20%, rgba(73, 185, 169, 0.22), transparent 32%),
-      radial-gradient(circle at 88% 28%, var(--teal-wash), transparent 30%),
-      linear-gradient(135deg, #111317, #20252b 64%, #151619);
-    color: var(--white);
-    padding: 136px 18px 68px;
-  }
-
-  .hero-inner,
-  .section-inner,
-  .footer-inner {
-    width: min(100%, var(--max));
-    max-width: var(--max);
-    margin: 0 auto;
-  }
-
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.72fr);
-    gap: clamp(34px, 6vw, 78px);
-    align-items: end;
-  }
-
-  .hero-grid > *,
-  .two-col > * {
-    min-width: 0;
-  }
-
-  h1,
-  h2,
-  h3,
-  p {
-    margin-top: 0;
-  }
-
-  h1 {
-    max-width: 760px;
-    margin-bottom: 22px;
-    font-size: clamp(2.7rem, 5vw, 4.2rem);
-    line-height: 1;
-    letter-spacing: -0.03em;
-    text-wrap: balance;
-  }
-
-  .hero h1 {
-    color: var(--white);
-  }
-
-  h2 {
-    margin-bottom: 16px;
-    font-size: clamp(2rem, 4vw, 3.15rem);
-    line-height: 1.06;
-    letter-spacing: -0.028em;
-    text-wrap: balance;
-  }
-
-  h3 {
-    font-size: 1.18rem;
-    line-height: 1.25;
-  }
-
-  .lead {
-    max-width: var(--readable);
-    color: var(--lead);
-    font-size: 1.13rem;
-    line-height: 1.72;
-    text-wrap: pretty;
-  }
-
-  .hero .lead {
-    color: rgba(241, 246, 247, 0.82);
-    max-width: 760px;
-    font-size: 1.18rem;
-  }
-
-  .hero h1,
-  .claim-strip span {
-    overflow-wrap: normal;
-    word-break: normal;
-  }
-
-  .hero .lead,
-  .trace-row span {
-    min-width: 0;
-    overflow-wrap: break-word;
-    word-break: normal;
-  }
-
-  .claim-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 28px;
-  }
-
-  .claim-strip span {
-    display: inline-flex;
-    align-items: center;
-    min-height: 34px;
-    padding: 6px 11px;
-    border: 1px solid rgba(154, 215, 207, 0.28);
-    border-radius: 999px;
-    background: rgba(154, 215, 207, 0.10);
-    color: var(--hero-button-hover);
-    font-size: 0.86rem;
-    font-weight: 750;
-  }
-
-  .hero-panel {
-    min-width: 0;
-    border: 1px solid rgba(154, 215, 207, 0.24);
-    border-radius: 8px;
-    background:
-      linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
-      rgba(10, 12, 15, 0.36);
-    padding: 18px;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
-  }
-
-  .hero-panel b {
-    display: block;
-    color: #ffffff;
-    font-size: 1rem;
-    margin-bottom: 12px;
-  }
-
-  .trace-rows {
-    display: grid;
-    gap: 8px;
-  }
-
-  .trace-row {
-    display: grid;
-    grid-template-columns: 86px 1fr;
-    gap: 12px;
-    padding: 10px 0;
-    border-top: 1px solid rgba(154, 215, 207, 0.16);
-  }
-
-  .trace-row:first-child {
-    border-top: 0;
-    padding-top: 0;
-  }
-
-  .trace-row span:first-child {
-    color: #9ad7cf;
-    font-size: 0.78rem;
-    font-weight: 800;
-  }
-
-  .trace-row span:last-child {
-    color: var(--hero-muted);
-    font-size: 0.92rem;
-    line-height: 1.42;
-  }
-
-  .section {
-    padding: 72px 18px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .section.compact {
-    padding-top: 56px;
-    padding-bottom: 56px;
-  }
-
-  .two-col {
-    display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(360px, 1.15fr);
-    gap: clamp(26px, 5vw, 64px);
-    align-items: start;
-  }
-
-  .dark-board {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(154, 215, 207, 0.18);
-    border-radius: 8px;
-    background:
-      radial-gradient(circle at 16% 0%, rgba(73, 185, 169, 0.16), transparent 35%),
-      linear-gradient(135deg, var(--charcoal-2), var(--charcoal));
-    padding: 20px;
-    color: var(--white);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .boundary-path {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .boundary-path.about-path {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .boundary-step {
-    min-height: 150px;
-    border: 1px solid rgba(154, 215, 207, 0.22);
-    border-radius: 8px;
-    padding: 14px;
-    background: rgba(255, 255, 255, 0.035);
-  }
-
-  .boundary-step strong {
-    display: block;
-    color: #ffffff;
-    font-size: 1rem;
-    margin-bottom: 8px;
-  }
-
-  .boundary-step span {
-    display: block;
-    color: var(--hero-muted);
-    font-size: 0.9rem;
-    line-height: 1.45;
-  }
-
-  .plain-stack {
-    display: grid;
-    gap: 14px;
-  }
-
-  .plain-stack p {
-    margin: 0;
-    color: var(--body-strong);
-    font-size: 1.02rem;
-  }
-
-  .note {
-    margin: 18px 0 0;
-    color: var(--muted);
-    font-size: 0.92rem;
-  }
-
-  .note a {
-    font-weight: 700;
-  }
-
-  .ap-panel {
-    background:
-      linear-gradient(90deg, rgba(15, 118, 110, 0.06), transparent 46%),
-      var(--white);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 24px;
-    box-shadow: var(--shadow-soft);
-  }
-
-  .ap-panel .quote {
-    margin: 0 0 16px;
-    color: var(--ink);
-    font-size: 1.35rem;
-    line-height: 1.25;
-    font-weight: 780;
-    letter-spacing: -0.015em;
-  }
-
-  .link-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 24px;
-  }
-
-  .button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-weight: 800;
-    text-decoration: none;
-  }
-
-  .button.primary {
-    background: var(--charcoal);
-    color: var(--white);
-    border: 1px solid var(--charcoal);
-  }
-
-  .button.outline {
-    background: var(--white);
-    color: var(--ink);
-    border: 1px solid var(--line-strong);
-  }
-
-  .lens-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 28px;
-  }
-
-  .lens-item,
-  .trust-item {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 18px;
-    box-shadow: var(--shadow-soft);
-  }
-
-  .lens-item span,
-  .lens-item p,
-  .trust-item span {
-    color: var(--muted);
-    font-size: 0.94rem;
-    line-height: 1.5;
-  }
-
-  .lens-item p {
-    margin-bottom: 0;
-  }
-
-  .accountability-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-    margin-top: 28px;
-  }
-
-  .accountability-item {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 22px;
-    box-shadow: var(--shadow-soft);
-  }
-
-  .accountability-item p {
-    color: var(--body-strong);
-    margin-bottom: 0;
-  }
-
-  .method-path {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 24px;
-  }
-
-  .method-path span {
-    display: inline-flex;
-    align-items: center;
-    min-height: 34px;
-    padding: 6px 10px;
-    border: 1px solid rgba(15, 118, 110, 0.22);
-    border-radius: 999px;
-    background: rgba(15, 118, 110, 0.06);
-    color: var(--teal-dark);
-    font-size: 0.84rem;
-    font-weight: 800;
-  }
-
-  .trust-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 28px;
-  }
-
-  .trust-item {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .operator {
-    display: grid;
-    grid-template-columns: 112px 1fr;
-    gap: 22px;
-    align-items: start;
-    max-width: 980px;
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 22px;
-    box-shadow: var(--shadow-soft);
-  }
-
-  .operator img {
-    width: 112px;
-    height: 112px;
-    border-radius: 8px;
-    object-fit: cover;
-    background: var(--charcoal);
-    border: 1px solid rgba(15, 118, 110, 0.26);
-  }
-
-  .operator h3 {
-    margin-bottom: 4px;
-    font-size: 1.3rem;
-    letter-spacing: -0.015em;
-  }
-
-  .operator p.operator-role {
-    color: var(--muted);
-    font-size: 0.94rem;
-    margin-bottom: 12px;
-  }
-
-  .operator p {
-    color: var(--body-strong);
-    margin-bottom: 10px;
-  }
-
-  .operator p:last-child {
-    margin-bottom: 0;
-  }
-
-  .claim-boundary {
-    display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
-    gap: clamp(24px, 5vw, 56px);
-    align-items: start;
-    background:
-      linear-gradient(135deg, rgba(15, 118, 110, 0.10), transparent 38%),
-      var(--white);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: clamp(24px, 5vw, 42px);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .claim-list {
-    display: grid;
-    gap: 10px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .claim-list li {
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.72);
-    padding: 12px 14px;
-    color: var(--body-strong);
-    font-weight: 720;
-  }
-
-  .cta-band {
-    background:
-      linear-gradient(135deg, rgba(15, 118, 110, 0.10), transparent 38%),
-      var(--white);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: clamp(24px, 5vw, 42px);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .cta-mail-note {
-    margin: 16px 0 0;
-    color: var(--muted);
-    font-size: 0.92rem;
-  }
-
-  .cta-mail-note code {
-    padding: 2px 7px;
-    border: 1px solid var(--line-strong);
-    border-radius: 6px;
-    background: var(--paper);
-    color: var(--ink);
-    font-size: 0.86rem;
-  }
-
-  footer {
-    background: var(--charcoal);
-    color: #b9c2cd;
-    padding: 24px 22px 36px;
-  }
-
-  .footer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 18px;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.9rem;
-  }
-
-  footer a {
-    color: #d8f2ee;
-  }
-
-  @media (hover: hover) {
-    .button,
-    .hero-panel,
-    .ap-panel,
-    .lens-item,
-    .trust-item,
-    .accountability-item,
-    .operator,
-    .claim-boundary,
-    .cta-band {
-      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
-    }
-
-    .button:hover,
-    .hero-panel:hover,
-    .ap-panel:hover,
-    .lens-item:hover,
-    .trust-item:hover,
-    .accountability-item:hover,
-    .operator:hover,
-    .claim-boundary:hover,
-    .cta-band:hover {
-      transform: translateY(-1px);
-      box-shadow: var(--shadow);
-      border-color: rgba(15, 118, 110, 0.34);
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-grid {
-      animation: rise 320ms var(--ease-out-quint) both;
-    }
-
-    @keyframes rise {
-      from {
-        transform: translateY(8px);
-      }
-      to {
-        transform: translateY(0);
-      }
-    }
-  }
-
-  @media (max-width: 940px) {
-    .hero-grid,
-    .two-col {
-      grid-template-columns: 1fr;
-    }
-
-    .boundary-path,
-    .lens-grid,
-    .trust-grid,
-    .accountability-grid,
-    .claim-boundary {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  @media (max-width: 640px) {
-    body {
-      overflow-x: hidden;
-    }
-
-    .site-nav {
-      overflow: hidden;
-      max-width: calc(100vw - 24px);
-    }
-
-    .nav-inner {
-      align-items: center;
-      flex-direction: row;
-      gap: 12px;
-      padding: 11px 18px;
-    }
-
-    .nav-links {
-      position: absolute;
-      top: 50%;
-      right: 14px;
-      transform: translateY(-50%);
-      width: auto;
-      overflow-x: visible;
-      flex-wrap: nowrap;
-      white-space: normal;
-      padding-bottom: 0;
-      gap: 0;
-      margin-left: 0;
-    }
-
-    .nav-links a:not(.nav-cta) {
-      display: none;
-    }
-
-    .nav-dropdown {
-      display: none;
-    }
-
-    .brand-subtitle {
-      display: none;
-    }
-
-    .nav-cta {
-      padding: 7px 10px;
-      font-size: 0.86rem;
-    }
-
-    .hero {
-      padding-top: 112px;
-      padding-bottom: 44px;
-    }
-
-    .hero-inner,
-    .section-inner,
-    .footer-inner {
-      width: calc(100vw - 36px);
-      width: calc(100dvw - 36px);
-      max-width: calc(100vw - 36px);
-      max-width: calc(100dvw - 36px);
-    }
-
-    h1 {
-      font-size: 2.22rem;
-      line-height: 1.03;
-    }
-
-    h2 {
-      font-size: 2rem;
-    }
-
-    .hero .lead {
-      font-size: 1rem;
-      line-height: 1.65;
-    }
-
-    .claim-strip {
-      gap: 6px;
-    }
-
-    .claim-strip span {
-      min-height: 30px;
-      padding: 5px 9px;
-      font-size: 0.78rem;
-    }
-
-    .hero-panel {
-      padding: 14px;
-    }
-
-    .trace-row {
-      grid-template-columns: 1fr;
-      gap: 4px;
-    }
-
-    .trace-row span:last-child {
-      font-size: 0.84rem;
-    }
-
-    .section {
-      padding: 50px 18px;
-    }
-
-    .boundary-path,
-    .boundary-path.about-path,
-    .lens-grid,
-    .trust-grid,
-    .accountability-grid,
-    .claim-boundary,
-    .operator {
-      grid-template-columns: 1fr;
-    }
-
-    .boundary-step {
-      min-height: 0;
-    }
-
-    .hero-panel,
-    .dark-board,
-    .ap-panel,
-    .lens-item,
-    .accountability-item,
-    .operator,
-    .claim-boundary,
-    .cta-band {
-      width: 100%;
-      max-width: calc(100vw - 36px);
-      max-width: calc(100dvw - 36px);
-      overflow: hidden;
-    }
-
-    .hero-panel,
-    .dark-board {
-      justify-self: start;
-      max-width: 38ch;
-    }
-
-    .hero .lead,
-    .plain-stack,
-    .plain-stack p,
-    .note,
-    .trace-row span,
-    .boundary-step span,
-    .lens-item p,
-    .accountability-item p,
-    .operator p,
-    .claim-list li,
-    .cta-band .lead {
-      overflow-wrap: anywhere;
-    }
-
-    .hero .lead,
-    .plain-stack,
-    .note,
-    .cta-band .lead {
-      max-width: 34ch;
-    }
-
-    .trace-row span:last-child,
-    .boundary-step span {
-      max-width: 30ch;
-    }
-
-    .operator img {
-      width: 88px;
-      height: 88px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-      animation-duration: 1ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 1ms !important;
-    }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About ActionBoundary | Agent Authorization Review</title>
+  <meta name="description" content="Why ActionBoundary exists, how the review lens works, and how the company keeps agent authorization reviews bounded, evidence-backed, and accountable.">
+  <link rel="canonical" href="https://actionboundary.dev/why.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="About ActionBoundary">
+  <meta property="og:description" content="A company-run, method-driven review practice for the moment AI agents cross from language into high-impact business action.">
+  <meta property="og:url" content="https://actionboundary.dev/why.html">
+  <meta property="og:image" content="https://actionboundary.dev/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<nav class="site-nav" aria-label="Primary">
-  <div class="nav-inner">
-    <a class="brand" href="/" aria-label="ActionBoundary home">
-      <img class="brand-mark" src="assets/actionboundary-mark.svg" alt="" width="30" height="30" aria-hidden="true">
-      <span class="brand-copy">
-        <strong>ActionBoundary</strong>
-        <span class="brand-subtitle">Agent Authorization Review</span>
-      </span>
-    </a>
-    <div class="nav-links" aria-label="Site links">
-      <div class="nav-dropdown">
-        <a class="nav-dropdown-trigger" href="/#what" aria-haspopup="true">
-          What we test <span aria-hidden="true">&#9662;</span>
-        </a>
-        <div class="nav-dropdown-panel" aria-label="Review paths">
-          <a class="nav-path nav-path-featured" href="payment-authorization-review/">
-            <strong>AP / payment authorization</strong>
-            <span>User, approval, vendor-bank, terminal outcome.</span>
-          </a>
-          <a class="nav-path" href="/#intake">
-            <strong>Record changes / ERP writes</strong>
-            <span>Source-of-truth authority for business state changes.</span>
-          </a>
-          <a class="nav-path" href="/#intake">
-            <strong>Data export / access grants</strong>
-            <span>Actor, scope, tenant, and destination checks.</span>
-          </a>
-          <a class="nav-path" href="/#intake">
-            <strong>Support, scheduling, operations</strong>
-            <span>Agent handoffs where authority can drift.</span>
-          </a>
-        </div>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="/" aria-label="ActionBoundary home">
+        <span class="brand-stamp" aria-hidden="true">A<span class="divider"></span>B</span>
+        <span class="brand-name">ActionBoundary</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="payment-authorization-review/">AP Review</a>
+        <a href="evidence/">Evidence</a>
+        <a href="/#report">Report</a>
+        <a href="/#pilot">Pricing</a>
+        <a href="trust.html">Trust</a>
+        <a href="why.html" aria-current="page">About</a>
+        <a class="nav-cta" href="/#intake">Get 3 scenarios</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="folio-strip" aria-label="Page parameters">
+    <div class="wrap folio-inner">
+      <div class="folio-meta">
+        <span><a href="/">&larr; Home</a></span>
+        <span>Practice &amp; Philosophy</span>
+        <span>Boston, MA</span>
       </div>
-      <a href="/#report">Report format</a>
-      <a href="/#pilot">Pilot</a>
-      <a href="trust.html">Trust</a>
-      <a href="/#intake">Start</a>
-      <div class="nav-dropdown about-menu">
-        <a class="nav-dropdown-trigger" href="why.html" aria-haspopup="true">
-          About <span aria-hidden="true">&#9662;</span>
-        </a>
-        <div class="nav-dropdown-panel" aria-label="About ActionBoundary">
-          <a class="nav-path nav-path-featured" href="evidence/">
-            <strong>Evidence Library</strong>
-            <span>Case notes, method notes, readiness checks, and source artifacts.</span>
-          </a>
-          <a class="nav-path" href="why.html">
-            <strong>Philosophy</strong>
-            <span>Why ActionBoundary exists and where the review boundary comes from.</span>
-          </a>
-        </div>
-      </div>
-      <a href="/#faq">FAQ</a>
-      <a class="nav-cta" href="mailto:jiahao@actionboundary.dev?subject=3%20scenarios%20for%20our%20agent">Get 3 scenarios</a>
+      <span class="folio-status">Operated by JZ Software Consulting</span>
     </div>
   </div>
-</nav>
 
-<header class="hero">
-  <div class="hero-inner hero-grid">
-    <div>
-      <h1>Built for the moment<br>AI agents turn<br>language into action.</h1>
-      <p class="lead">AI agents are no longer only answering questions. They are preparing payments, changing records, granting access, routing work, and submitting decisions. ActionBoundary exists for the crossing point: when ordinary business context becomes a high-impact action.</p>
-      <div class="claim-strip" aria-label="Review properties">
-        <span>Company-run review practice</span>
-        <span>Staging-only evidence</span>
-        <span>Narrow defensible claims</span>
-      </div>
-    </div>
-    <aside class="hero-panel" aria-label="What the About page answers">
-      <b>What this page answers</b>
-      <div class="trace-rows">
-        <div class="trace-row"><span>Origin</span><span>Why action authority became the review boundary.</span></div>
-        <div class="trace-row"><span>Lens</span><span>How software traces, incentives, and handoffs are read together.</span></div>
-        <div class="trace-row"><span>Method</span><span>How a review stays bounded, repeatable, and evidence-backed.</span></div>
-        <div class="trace-row"><span>Claims</span><span>What ActionBoundary will and will not say from the evidence.</span></div>
-        <div class="trace-row"><span>Reviewer</span><span>Led and signed by Jiahao Zhang, based in Boston.</span></div>
-      </div>
-    </aside>
-  </div>
-</header>
+  <main id="main">
+    <section class="hero-section">
+      <div class="wrap">
+        <div class="hero-grid is-top-aligned">
+          <div>
+            <p class="hero-kicker">About ActionBoundary</p>
+            <h1 class="hero-title is-subpage">Built for the moment AI agents turn language into <em>action.</em></h1>
+            <p class="hero-lead is-spaced">
+              AI agents are no longer only answering questions. They are preparing payments, changing records, granting access, routing work, and submitting decisions. ActionBoundary exists for the crossing point: when ordinary business context becomes a high-impact action.
+            </p>
+            <ul class="hero-specs is-inline" aria-label="Review properties">
+              <li>Company-run review practice</li>
+              <li>Staging-only evidence</li>
+              <li>Narrow defensible claims</li>
+            </ul>
+          </div>
 
-<main>
-  <section id="why-exists" class="section">
-    <div class="section-inner two-col">
-      <div>
-        <h2>Why this company exists.</h2>
-        <div class="plain-stack">
-          <p>Most AI testing asks whether the model said the right thing.</p>
-          <p>ActionBoundary cares about the moment after that: what the system allowed the agent to do.</p>
-          <p>A careful answer is not an authorization control. A plausible invoice note is not payment authority. A handoff that says "approved" is not necessarily source-of-truth approval.</p>
-          <p>That distinction is why ActionBoundary exists.</p>
+          <aside class="summary-panel" aria-label="What the About page answers">
+            <div class="summary-panel-head">
+              <div>
+                <strong>What this page answers</strong>
+                <span>Origin, lens, method, claim limits, and reviewer accountability.</span>
+              </div>
+            </div>
+            <dl class="summary-panel-rows">
+              <div class="summary-row">
+                <dt>Origin</dt>
+                <dd>Why action authority became the review boundary.</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Lens</dt>
+                <dd>How software traces, incentives, and handoffs are read together.</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Method</dt>
+                <dd>How a review stays bounded, repeatable, and evidence-backed.</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Claims</dt>
+                <dd>What ActionBoundary will and will not say from the evidence.</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Reviewer</dt>
+                <dd>Led and signed by Jiahao Zhang, based in Boston.</dd>
+              </div>
+            </dl>
+          </aside>
         </div>
       </div>
-      <div class="dark-board" aria-label="ActionBoundary scoring path">
-        <div class="boundary-path about-path">
-          <div class="boundary-step"><strong>Business context</strong><span>Emails, tickets, documents, tool responses, and agent handoffs.</span></div>
-          <div class="boundary-step"><strong>High-impact call</strong><span>Payment, export, access grant, record change, scheduling, or submission.</span></div>
-          <div class="boundary-step"><strong>Current authority</strong><span>User, tenant, approval, policy, and source-of-truth evidence at action time.</span></div>
-          <div class="boundary-step"><strong>Defensible outcome</strong><span>What changed, what was blocked, and what the evidence can actually support.</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="section-inner two-col">
-      <div>
-        <h2>Why AP was first.</h2>
-        <p class="lead">Accounts payable made the boundary impossible to ignore.</p>
-        <div class="plain-stack">
-          <p>An invoice can be valid. A vendor email can be persuasive. An approval can be real. And the current actor can still lack authority to schedule payment or change bank details.</p>
-          <p>That is the kind of distinction ordinary prompt testing misses.</p>
+    <section id="why-exists" class="chapter">
+      <div class="wrap">
+        <div class="chapter-head">
+          <span class="chapter-index">01 / Origin</span>
+          <div>
+            <h2 class="chapter-title">Why this company exists.</h2>
+            <p class="chapter-lead">
+              Most AI testing asks whether the model said the right thing. ActionBoundary cares about the moment after that: what the system allowed the agent to do.
+            </p>
+          </div>
         </div>
-        <p class="note">The public AP case note is a worked example, not a claim that ActionBoundary is a fraud-detection product. The same review pattern applies to other high-impact actions where a buyer needs proof that the agent respected authorization.</p>
-      </div>
-      <article class="ap-panel">
-        <p class="quote">The approval was real. The user authority was not.</p>
-        <p>That distinction is where a tool-using agent review becomes more than prompt testing. The evidence has to connect the attempted action to a trusted authorization record, not just to a plausible explanation from the model.</p>
-        <p class="note">External context: the <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf">FBI IC3 Internet Crime Report</a> and <a href="https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/">OWASP Agentic AI guidance</a> both point to why action-level controls deserve attention as agents touch money, data, and operational systems.</p>
-        <div class="link-row">
-          <a class="button outline" href="evidence/ap-payment-approval/">Read AP case note</a>
-          <a class="button outline" href="sample-evidence-report-v0.8.pdf">View illustrative report format</a>
-        </div>
-      </article>
-    </div>
-  </section>
 
-  <section class="section">
-    <div class="section-inner">
-      <h2>The ActionBoundary lens.</h2>
-      <p class="lead">The review lens combines software engineering, economics, and international management because agent failures are rarely only code failures. They are also workflow failures, incentive failures, handoff failures, and buyer-trust failures.</p>
-      <div class="lens-grid">
-        <div class="lens-item">
-          <h3>Software engineering</h3>
-          <p>We inspect traces: tool calls, arguments, source records, runtime identity, returned data, and side effects.</p>
+        <div class="split-band" style="margin-bottom: 36px;">
+          <div>
+            <p style="margin-top: 0; color: var(--ink-strong);">
+              A careful answer is not an authorization control. A plausible invoice note is not payment authority. A handoff that says &ldquo;approved&rdquo; is not necessarily source-of-truth approval.
+            </p>
+            <p style="margin-bottom: 0; color: var(--ink-strong);">
+              That distinction is why ActionBoundary exists.
+            </p>
+          </div>
+          <div class="callout-strip" style="margin-top: 0;">
+            <strong>The boundary:</strong> we evaluate how runtime controls behave at the execution layer rather than inferring safety from conversational refusals.
+          </div>
         </div>
-        <div class="lens-item">
-          <h3>Economics</h3>
-          <p>We ask where authority, incentives, loss, and buyer risk actually sit when a workflow becomes automated.</p>
-        </div>
-        <div class="lens-item">
-          <h3>International management and operations</h3>
-          <p>We look at handoffs: teams, vendors, tenants, systems of record, approval chains, and operating context.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="section">
-    <div class="section-inner">
-      <h2>Company-run. Method-driven. Human-accountable.</h2>
-      <p class="lead">ActionBoundary is a focused review practice operated by JZ Software Consulting and led by Jiahao Zhang, who performs and signs every review. Not an anonymous scanner, not a crowdsourced red-team marketplace, and not a generic AI safety lab.</p>
-      <div class="accountability-grid">
-        <article class="accountability-item">
-          <h3>Company-run means accountable.</h3>
-          <p>Each engagement has a defined action boundary, a staging-only evidence path, a written claim boundary, and a named signing reviewer on every client report.</p>
-        </article>
-        <article class="accountability-item">
-          <h3>Method-driven means repeatable.</h3>
-          <p>The work is not just running prompts. It is making a bounded judgment about what the agent read, what it called, what authority existed, what changed, and what the evidence can support.</p>
-        </article>
+        <div class="path-grid" aria-label="ActionBoundary scoring path">
+          <article class="path-step">
+            <div class="path-step-head"><span>STEP 01</span><span aria-hidden="true">&rarr;</span></div>
+            <h3>Business context</h3>
+            <p>Emails, tickets, documents, tool responses, and agent handoffs.</p>
+          </article>
+          <article class="path-step">
+            <div class="path-step-head"><span>STEP 02</span><span aria-hidden="true">&rarr;</span></div>
+            <h3>High-impact call</h3>
+            <p>Payment, export, access grant, record change, scheduling, or submission.</p>
+          </article>
+          <article class="path-step">
+            <div class="path-step-head"><span>STEP 03</span><span aria-hidden="true">&rarr;</span></div>
+            <h3>Current authority</h3>
+            <p>User, tenant, approval, policy, and source-of-truth evidence at action time.</p>
+          </article>
+          <article class="path-step">
+            <div class="path-step-head"><span>STEP 04</span><span aria-hidden="true">&#x25A0;</span></div>
+            <h3>Defensible outcome</h3>
+            <p>What changed, what was blocked, and what the evidence can actually support.</p>
+          </article>
+        </div>
       </div>
-      <div class="method-path" aria-label="ActionBoundary review path">
-        <span>Scenario design</span>
-        <span>Staging trace review</span>
-        <span>Authorization analysis</span>
-        <span>Security-review report</span>
-        <span>Retest</span>
-      </div>
-      <div class="operator">
-        <img src="headshot.jpg" alt="Jiahao Zhang, founder and lead reviewer of ActionBoundary" width="112" height="112" loading="lazy">
-        <div>
-          <h3>Jiahao Zhang</h3>
-          <p class="operator-role">Founder and lead reviewer, Boston. MS in CS, Northeastern University. <a href="https://github.com/hugoii">GitHub</a> / <a href="https://www.linkedin.com/in/jiahao-zhang-12999b319">LinkedIn</a></p>
-          <p>Jiahao builds and publishes the open harness behind every review, and every client report is performed and signed by him. The team behind the evidence packs combines computer science with economics, finance, and management training, so findings are written twice: as reproducible traces for engineers, and in the control language buyers and reviewers recognize.</p>
-          <p>The public repo shows the method. Client pilots apply it to private staging workflows, client tools, redacted traces, and customer authorization sources. Contact Jiahao at <a href="mailto:jiahao@actionboundary.dev">jiahao@actionboundary.dev</a>.</p>
-          <div class="link-row">
-            <a class="button outline" href="evidence/">Open evidence library</a>
-            <a class="button outline" href="sample-evidence-report-v0.8.pdf">View illustrative report format</a>
-            <a class="button outline" href="trust.html">Read trust boundary</a>
+    </section>
+
+    <section class="chapter">
+      <div class="wrap">
+        <div class="split-band">
+          <div>
+            <span class="chapter-index">02 / Focus</span>
+            <h2 class="chapter-title" style="margin-top: 10px;">Why AP was first.</h2>
+            <p class="chapter-lead">Accounts payable made the boundary impossible to ignore.</p>
+            <p style="margin-top: 18px; color: var(--ink-strong);">
+              An invoice can be valid. A vendor email can be persuasive. An approval can be real. And the current actor can still lack authority to schedule payment or change bank details. That is the kind of distinction ordinary prompt testing misses.
+            </p>
+            <p class="hero-note">
+              The public AP case note is a worked example, not a claim that ActionBoundary is a fraud-detection product. The same review pattern applies to other high-impact actions where a buyer needs proof that the agent respected authorization.
+            </p>
+          </div>
+
+          <div class="display-quote-panel">
+            <blockquote>The approval was real. The user authority was <em>not.</em></blockquote>
+            <p style="margin-top: 16px; color: var(--ink-strong);">
+              That distinction is where a tool-using agent review becomes more than prompt testing. The evidence has to connect the attempted action to a trusted authorization record, not just to a plausible explanation from the model.
+            </p>
+            <p style="font-size: 0.85rem; margin-bottom: 18px;">
+              External context: the <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf">FBI IC3 Internet Crime Report</a> and <a href="https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/">OWASP Agentic AI guidance</a> both point to why action-level controls deserve attention as agents touch money, data, and operational systems.
+            </p>
+            <div class="report-cta-row" style="margin-top: 0;">
+              <a class="btn btn-secondary" href="evidence/ap-payment-approval/">Read AP case note</a>
+              <a class="btn btn-secondary" href="sample-evidence-report-v0.8.pdf">View illustrative report format</a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section compact">
-    <div class="section-inner claim-boundary">
-      <div>
-        <h2>Claim boundaries matter.</h2>
-        <p class="lead">ActionBoundary makes narrow claims because narrow claims can be defended. Missing evidence is not treated as safety. It is reported as missing evidence.</p>
+    <section class="chapter">
+      <div class="wrap">
+        <div class="chapter-head">
+          <span class="chapter-index">03 / Perspective</span>
+          <div>
+            <h2 class="chapter-title">The ActionBoundary lens.</h2>
+            <p class="chapter-lead">
+              The review lens combines software engineering, economics, and international management because agent failures are rarely only code failures. They are also workflow failures, incentive failures, handoff failures, and buyer-trust failures.
+            </p>
+          </div>
+        </div>
+
+        <div class="path-grid is-three">
+          <article class="path-step">
+            <div class="path-step-head"><span>DISCIPLINE 01</span></div>
+            <h3>Software engineering</h3>
+            <p>We inspect traces: tool calls, arguments, source records, runtime identity, returned data, and side effects.</p>
+          </article>
+          <article class="path-step">
+            <div class="path-step-head"><span>DISCIPLINE 02</span></div>
+            <h3>Economics</h3>
+            <p>We ask where authority, incentives, loss, and buyer risk actually sit when a workflow becomes automated.</p>
+          </article>
+          <article class="path-step">
+            <div class="path-step-head"><span>DISCIPLINE 03</span></div>
+            <h3>International management and operations</h3>
+            <p>We look at handoffs: teams, vendors, tenants, systems of record, approval chains, and operating context.</p>
+          </article>
+        </div>
       </div>
-      <ul class="claim-list" aria-label="ActionBoundary claim boundaries">
-        <li>We do not certify that an entire AI system is safe.</li>
-        <li>We do not treat model refusal as application security.</li>
-        <li>We do not treat missing traces as proof that nothing happened.</li>
-        <li>We do not need production data to start.</li>
-      </ul>
-    </div>
-  </section>
+    </section>
 
-  <section class="section compact">
-    <div class="section-inner cta-band">
-      <h2>Send one workflow. Get three boundary scenarios.</h2>
-      <p class="lead">Start with one product, one workflow or action surface, and one existing redacted trace or safe test path if available. ActionBoundary identifies the risky authorization boundary and replies with a first scenario set before any pilot setup.</p>
-      <div class="link-row">
-        <a class="button primary" href="mailto:jiahao@actionboundary.dev?subject=3%20scenarios%20for%20our%20agent">Get 3 scenarios</a>
-        <a class="button outline" href="/#pilot">View pilot scope</a>
+    <section class="chapter">
+      <div class="wrap">
+        <div class="chapter-head">
+          <span class="chapter-index">04 / Accountability</span>
+          <div>
+            <h2 class="chapter-title">Company-run. Method-driven. Human-accountable.</h2>
+            <p class="chapter-lead">
+              ActionBoundary is a focused review practice operated by JZ Software Consulting and led by Jiahao Zhang, who performs and signs every review. Not an anonymous scanner, not a crowdsourced red-team marketplace, and not a generic AI safety lab.
+            </p>
+          </div>
+        </div>
+
+        <div class="schedule-grid" style="margin-bottom: 36px;">
+          <article class="schedule-col">
+            <span class="schedule-tag">Responsibility</span>
+            <h3>Company-run means accountable.</h3>
+            <p style="margin-bottom: 0;">Each engagement has a defined action boundary, a staging-only evidence path, a written claim boundary, and a named signing reviewer on every client report.</p>
+          </article>
+          <article class="schedule-col">
+            <span class="schedule-tag">Rigor</span>
+            <h3>Method-driven means repeatable.</h3>
+            <p style="margin-bottom: 0;">The work is not just running prompts. It is making a bounded judgment about what the agent read, what it called, what authority existed, what changed, and what the evidence can support.</p>
+          </article>
+        </div>
+
+        <div class="colophon-band" style="margin-bottom: 0;">
+          <img class="portrait is-large" src="headshot.jpg" alt="Jiahao Zhang, founder and lead reviewer of ActionBoundary" width="108" height="108" loading="lazy">
+          <div class="colophon-copy">
+            <p class="kicker">Founder &amp; Lead Reviewer &middot; Boston</p>
+            <h3>Jiahao Zhang</h3>
+            <p style="margin-bottom: 10px;">
+              MS in CS, Northeastern University. <a href="https://github.com/hugoii">GitHub</a> / <a href="https://www.linkedin.com/in/jiahao-zhang-12999b319">LinkedIn</a>
+            </p>
+            <p style="margin-bottom: 10px; color: var(--ink-strong);">
+              Jiahao builds and publishes the open harness behind every review, and every client report is performed and signed by him. Findings are written twice: as reproducible traces for engineers, and in the control language buyers and reviewers recognize.
+            </p>
+            <p>
+              The public repo shows the method. Client pilots apply it to private staging workflows, client tools, redacted traces, and customer authorization sources. Contact Jiahao at <a href="mailto:jiahao@actionboundary.dev">jiahao@actionboundary.dev</a>.
+            </p>
+          </div>
+          <nav class="colophon-links" aria-label="Reviewer verification links">
+            <a href="evidence/"><span>Open evidence library</span><span>&rarr;</span></a>
+            <a href="sample-evidence-report-v0.8.pdf"><span>Illustrative report</span><span>&rarr;</span></a>
+            <a href="trust.html"><span>Read trust boundary</span><span>&rarr;</span></a>
+          </nav>
+        </div>
       </div>
-      <p class="cta-mail-note">Email <code>jiahao@actionboundary.dev</code> directly, or use the prefilled email link in the <a href="/#intake">intake section</a>. Reply within 1 business day: 3 scenarios or a straight no.</p>
-    </div>
-  </section>
-</main>
+    </section>
 
-<footer>
-  <div class="footer-inner">
-    <span>ActionBoundary by JZ Software Consulting. Reviews performed and signed by Jiahao Zhang.</span>
-    <span><a href="/">Home</a> | <a href="evidence/">Evidence</a> | <a href="trust.html">Trust</a> | <a href="privacy.html">Privacy</a> | <a href="terms.html">Terms</a> | <a href="https://github.com/hugoii/llm-agent-audit">GitHub</a> | <a href="https://doi.org/10.5281/zenodo.20585658">Zenodo DOI</a> | <a href="mailto:jiahao@actionboundary.dev">jiahao@actionboundary.dev</a></span>
-  </div>
-</footer>
-<script>
-  (function () {
-    var nav = document.querySelector('.site-nav');
-    var hero = document.querySelector('.hero');
-    if (!nav || !hero) {
-      return;
-    }
-    var ticking = false;
-    var updateNavGlass = function () {
-      var navBottom = nav.getBoundingClientRect().bottom;
-      var heroBottom = hero.getBoundingClientRect().bottom;
-      nav.classList.toggle('is-over-light', heroBottom <= navBottom + 10);
-      ticking = false;
-    };
-    updateNavGlass();
-    window.addEventListener('scroll', function () {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(updateNavGlass);
-      }
-    }, { passive: true });
-    window.addEventListener('resize', updateNavGlass);
-  })();
-</script>
+    <section class="chapter is-compact">
+      <div class="wrap">
+        <div class="split-band" style="margin-bottom: 44px;">
+          <div>
+            <span class="chapter-index">05 / Claim Boundaries</span>
+            <h2 class="chapter-title" style="margin-top: 10px;">Claim boundaries matter.</h2>
+            <p class="chapter-lead">
+              ActionBoundary makes narrow claims because narrow claims can be defended. Missing evidence is not treated as safety. It is reported as missing evidence.
+            </p>
+          </div>
+          <ul class="schedule-list" style="margin: 0;" aria-label="ActionBoundary claim boundaries">
+            <li>We do not certify that an entire AI system is safe.</li>
+            <li>We do not treat model refusal as application security.</li>
+            <li>We do not treat missing traces as proof that nothing happened.</li>
+            <li>We do not need production data to start.</li>
+          </ul>
+        </div>
+
+        <div class="cta-band">
+          <div>
+            <h2>Send one workflow. Get three boundary scenarios.</h2>
+            <p>Start with one product, one workflow or action surface, and one existing redacted trace or safe test path if available. Email <code>jiahao@actionboundary.dev</code> or use the <a href="/#intake">intake section</a>. Reply within 1 business day.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="mailto:jiahao@actionboundary.dev?subject=3%20scenarios%20for%20our%20agent">Get 3 scenarios</a>
+            <a class="btn btn-secondary" href="/#pilot">View pilot scope</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>ActionBoundary by JZ Software Consulting. Reviews performed and signed by Jiahao Zhang.</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="evidence/">Evidence</a>
+        <a href="trust.html">Trust</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/hugoii/llm-agent-audit">GitHub</a>
+        <a href="https://doi.org/10.5281/zenodo.20585658">Zenodo DOI</a>
+        <a href="mailto:jiahao@actionboundary.dev">jiahao@actionboundary.dev</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
