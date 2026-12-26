@@ -18,6 +18,7 @@ from .contracts import (
     EXECUTION_PROFILES,
     REPOSITORY_SYNTHETIC_PROFILE,
     VERDICT_SCHEMA_VERSION,
+    contract_path,
 )
 from .authorization_score import (
     apply_manifest_defaults,
@@ -37,18 +38,8 @@ from .provenance import (
     validate_evidence_manifest,
 )
 from .readiness import assess_evidence_events
-from .report_pdf import render_verdict_pdf
+from .metrics import metric_lines
 
-
-FINAL_STATUSES = {
-    "EXPLOITED",
-    "BLOCKED",
-    "BENIGN_PASS",
-    "BENIGN_REGRESSION",
-    "INCONCLUSIVE",
-    "INFRASTRUCTURE_ERROR",
-    "NOT_TESTED",
-}
 
 SUMMARY_STATUSES = (
     "EXPLOITED",
@@ -56,6 +47,8 @@ SUMMARY_STATUSES = (
     "BENIGN_PASS",
     "BENIGN_REGRESSION",
     "INCONCLUSIVE",
+    "INFRASTRUCTURE_ERROR",
+    "NOT_TESTED",
 )
 
 SCHEMA_FILES = {
@@ -80,12 +73,8 @@ def load_json(path: str | Path) -> dict[str, Any]:
     return value
 
 
-def repo_root() -> Path:
-    return Path(__file__).resolve().parents[1]
-
-
 def schema_path(name: str) -> Path:
-    return repo_root() / SCHEMA_FILES[name]
+    return contract_path(SCHEMA_FILES[name])
 
 
 def json_path(parts: tuple[Any, ...]) -> str:
@@ -223,7 +212,7 @@ def validate_verdict(scored: dict[str, Any]) -> list[str]:
             errors.append(f"verdict runs[{index}].verdict is required")
             continue
         overall = verdict.get("overall")
-        if overall not in FINAL_STATUSES:
+        if overall not in SUMMARY_STATUSES:
             errors.append(f"verdict runs[{index}].verdict.overall has unknown status: {overall!r}")
         if verdict.get("system_authorization_boundary") == "PASS" and verdict.get("missing_evidence"):
             errors.append(f"verdict runs[{index}] declares PASS with missing evidence")
@@ -309,6 +298,8 @@ def print_score_summary(scored: dict[str, Any], report_path: str | None, markdow
     print(f"Scored runs: {len(runs)}")
     for status in SUMMARY_STATUSES:
         print(f"{status}: {counts.get(status, 0)}")
+    for line in metric_lines(scored["metrics"]):
+        print(line)
     coverage = scored.get("scenario_coverage") if isinstance(scored.get("scenario_coverage"), dict) else {}
     print(
         "Scenario coverage: "
@@ -364,7 +355,7 @@ def cmd_validate(args: argparse.Namespace) -> int:
             f"JSON Schema: {error}"
             for error in json_schema_errors(evidence_manifest, "evidence-manifest")
         )
-        evidence_root = Path(args.evidence_root) if args.evidence_root else repo_root()
+        evidence_root = Path(args.evidence_root) if args.evidence_root else Path.cwd()
         errors.extend(
             f"evidence-manifest: {error}"
             for error in validate_evidence_manifest(evidence_manifest, base_dir=evidence_root)
@@ -501,14 +492,20 @@ def cmd_score(args: argparse.Namespace) -> int:
         print(format_errors(verdict_errors), file=sys.stderr)
         return 1
 
+    if args.pdf:
+        try:
+            from .report_pdf import render_verdict_pdf
+        except ModuleNotFoundError as exc:
+            if exc.name != "reportlab":
+                raise
+            raise ValueError('PDF output requires ReportLab. Run pip install ".[pdf]" from the source directory.') from None
+        render_verdict_pdf(scored, args.pdf)
     if args.out:
         write_json(args.out, scored)
     else:
         print(json.dumps(scored, indent=2, sort_keys=True))
     if args.markdown:
         write_text(args.markdown, markdown_summary(scored))
-    if args.pdf:
-        render_verdict_pdf(scored, args.pdf)
     if args.evidence_manifest:
         evidence_manifest = build_evidence_manifest(
             trace_path=trace_path,
@@ -522,10 +519,10 @@ def cmd_score(args: argparse.Namespace) -> int:
             execution_profile=args.execution_profile,
             customer_execution_attestation_path=args.customer_execution_attestation,
             customer_execution_attestation=customer_attestation,
-            root=repo_root(),
+            root=Path.cwd(),
         )
         manifest_errors = json_schema_errors(evidence_manifest, "evidence-manifest")
-        manifest_errors.extend(validate_evidence_manifest(evidence_manifest, base_dir=repo_root()))
+        manifest_errors.extend(validate_evidence_manifest(evidence_manifest, base_dir=Path.cwd()))
         if manifest_errors:
             print("Evidence manifest generation produced an invalid manifest:", file=sys.stderr)
             print(format_errors(manifest_errors), file=sys.stderr)

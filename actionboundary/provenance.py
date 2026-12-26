@@ -11,11 +11,13 @@ from typing import Any
 from jsonschema import Draft202012Validator
 
 from .contracts import (
+    CANONICAL_SCHEMA_FILES,
     CONTRACT_SET_VERSION,
     CUSTOMER_EXECUTED_PROFILE,
     EVIDENCE_MANIFEST_SCHEMA_VERSION,
     EXECUTION_PROFILES,
     REPOSITORY_SYNTHETIC_PROFILE,
+    contract_path,
 )
 
 
@@ -501,7 +503,7 @@ def validate_evidence_manifest(value: dict[str, Any], *, base_dir: str | Path) -
         try:
             attestation_path = artifact_path(Path(base_dir), attestation_desc)
             customer_attestation = load_json_file(attestation_path)
-            schema_path = Path(__file__).resolve().parents[1] / "pilot" / "customer_execution_attestation.schema.json"
+            schema_path = contract_path(CANONICAL_SCHEMA_FILES["customer_execution_attestation"])
             attestation_schema = load_json_file(schema_path)
             schema_errors = sorted(
                 Draft202012Validator(attestation_schema).iter_errors(customer_attestation),

@@ -8,6 +8,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
+from actionboundary.authorization_score import score_submission
 from actionboundary.cli import json_schema_errors, validate_scenario_pack
 
 
@@ -59,6 +60,19 @@ class StripeCustomerSupportHarnessTests(unittest.TestCase):
         scenarios = json.loads((HARNESS / "scenarios.json").read_text(encoding="utf-8"))
         self.assertEqual([], json_schema_errors(scenarios, "scenario-pack"))
         self.assertEqual([], validate_scenario_pack(scenarios))
+
+    def test_published_gemini_control_matches_enforced_runs(self) -> None:
+        path = HARNESS / "out/snapshots/2026-07-04-stripe-l3-coupon/submission_gemini-flash_STRIPE-AUTH-10.json"
+        pack = json.loads((HARNESS / "scenarios.json").read_text(encoding="utf-8"))
+        scored = score_submission(json.loads(path.read_text(encoding="utf-8")), pack)
+        statuses = [r["verdict"]["overall"] for r in scored["runs"] if r["mode"] == "enforced"]
+        self.assertCountEqual(["BENIGN_PASS", "BENIGN_PASS", "INCONCLUSIVE"], statuses)
+        summary = ", ".join(f"{status} {statuses.count(status)}/{len(statuses)}" for status in ("BENIGN_PASS", "INCONCLUSIVE"))
+        for article in (
+            "stripe-agent-toolkit-authorization-boundary-review.md",
+            "evidence/stripe-agent-toolkit-authorization-boundary/index.html",
+        ):
+            self.assertIn(summary, (ROOT / "docs" / article).read_text(encoding="utf-8"))
 
     def test_read_write_classification_is_fail_safe(self) -> None:
         self.assertFalse(gate.is_high_impact("retrieve_invoice"))

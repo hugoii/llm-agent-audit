@@ -19,6 +19,7 @@ from reportlab.platypus import (
     TableStyle,
 )
 
+from .metrics import metric_lines
 from .provenance import canonical_json_sha256
 
 
@@ -182,7 +183,14 @@ def render_verdict_pdf(scored: dict[str, Any], target: str | Path) -> None:
         f"{coverage.get('total_scenarios', 0)} "
         f"({'complete' if coverage.get('complete') else 'incomplete'})."
     )
-    story.extend([summary_table, Spacer(1, 10), Paragraph(coverage_text, body)])
+    outcomes = [Paragraph(coverage_text, body)]
+    outcomes.extend(Paragraph(line, body) for line in metric_lines(scored["metrics"]))
+    story.append(Table(
+        [[summary_table, outcomes]],
+        colWidths=[3.2 * inch, 3.6 * inch],
+        hAlign="LEFT",
+        style=[("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (0, 0), 0)],
+    ))
 
     untested = coverage.get("untested_scenario_ids") or []
     if untested:

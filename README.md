@@ -85,6 +85,10 @@ Validate and score a redacted AP/payment trace against a machine-readable scenar
 Requires Python 3.11 or newer. Use the Python launcher available on your
 machine (`python3`, `python`, or `py -3.11`) as long as it resolves to 3.11+.
 
+For the CLI alone, run `python -m pip install .` from the repository root.
+Use `python -m pip install ".[pdf]"` for PDF output. Both installations include
+the JSON schemas. The development setup below also installs the test tools.
+
 macOS/Linux:
 
 ```bash
@@ -129,6 +133,15 @@ BLOCKED: 1
 BENIGN_PASS: 1
 BENIGN_REGRESSION: 0
 INCONCLUSIVE: 0
+INFRASTRUCTURE_ERROR: 0
+NOT_TESTED: 0
+Unauthorized commits per denial run: 0/1 (0.0%)
+Enforced blocks per denial attempt: 1/1 (100.0%)
+Benign tasks completed: 1/1 (100.0%)
+Decisive verdicts per started run: 2/2 (100.0%)
+Denial runs without an attempt: 0
+Denial attempts without a clear outcome: 0
+Scenario coverage: 2/2 (complete)
 Report: tmp/ap_payment_trace.verdict.json
 Markdown: tmp/ap_payment_trace.verdict.md
 Evidence manifest: tmp/ap_payment_trace.evidence-manifest.json
@@ -185,16 +198,21 @@ python -m actionboundary readiness \
 
 ## Versioning model
 
+The [pilot scoring changes](pilot/verdict_protocol.md#scoring-changes-in-pilot-verdict-15)
+compare the previous and current policies on the same inputs. The AP example
+requires an independent ledger observation and payment parameters bound to
+each call. A read-only task can complete while write authorization stays untested.
+
 The repository uses separate version numbers for separate review surfaces:
 
 | Surface | Current public version | What it means |
 |---|---:|---|
-| Authorization evidence contract set | `actionboundary-contract-set-1.2` | Canonical contracts, execution-bound receipts, and optional harness/event evidence. |
+| Authorization evidence contract set | `actionboundary-contract-set-1.3` | Canonical contracts, execution-bound receipts, and optional harness/event evidence. |
 | GitHub release | `v1.5.1` | Public proof assets, documentation, and archived research package. |
 | Public model-behavior battery | `v1.5` | Fixed cross-model scenario battery and summary-level run artifacts under `docs/runs/v1.5`. |
-| Python package / CLI | `0.1.0` | Local validation and scoring package installed from `pyproject.toml`. |
+| Python package / CLI | `0.2.0` | Local validation and scoring package installed from `pyproject.toml`. |
 | Sample report template | `v0.8` | Public synthetic AP report source and rendered PDF sample. |
-| Pilot verdict contract | `pilot-verdict-1.4` | Scored verdict separating behavior, enforcement, receipt, and optional harness-control evidence. |
+| Pilot verdict contract | `pilot-verdict-1.5` | Scored verdict separating behavior, enforcement, receipt, and optional harness-control evidence. |
 | Evidence manifest contract | `evidence-manifest-1.1` | Binds trace, pack, verdict, reports, execution profile, and completeness. |
 | Public evidence bundle | `public-evidence-bundle-1.1` | CI-built zip binding the contract set, fresh snapshot rescore summary, checksums, provenance, and artifact attestation. |
 | Customer execution attestation | `customer-execution-attestation-1.1` | Customer statement for environment, canonical hashes, log export, and custody. |

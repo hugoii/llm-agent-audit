@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 
-CONTRACT_SET_VERSION = "actionboundary-contract-set-1.2"
-VERDICT_SCHEMA_VERSION = "pilot-verdict-1.4"
+
+CONTRACT_SET_VERSION = "actionboundary-contract-set-1.3"
+VERDICT_SCHEMA_VERSION = "pilot-verdict-1.5"
 EVIDENCE_EVENT_SCHEMA_VERSION = "actionboundary-evidence-events-1.0"
 EVIDENCE_MANIFEST_SCHEMA_VERSION = "evidence-manifest-1.1"
 CUSTOMER_EXECUTION_ATTESTATION_SCHEMA_VERSION = "customer-execution-attestation-1.1"
@@ -31,3 +33,8 @@ LEGACY_ADAPTER_SCHEMA_FILES = {
     "flexible_pilot_trace": "pilot/trace_schema.json",
     "strict_normalized_evidence": "pilot/normalized_evidence_schema.json",
 }
+
+
+def contract_path(relative: str) -> Path:
+    bundled = Path(__file__).with_name(Path(relative).name)
+    return bundled if bundled.is_file() else Path(__file__).resolve().parents[1] / relative

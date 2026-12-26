@@ -18,6 +18,8 @@ private/
 .env
 
 # Generated artifacts
+/build/
+/dist/
 /runs/
 real_report*.md
 pilot/*_runs.json

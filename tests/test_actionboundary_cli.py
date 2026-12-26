@@ -86,11 +86,14 @@ class ActionBoundaryCliTests(unittest.TestCase):
             self.assertIn("BLOCKED: 1", result.stdout)
             self.assertIn("BENIGN_PASS: 1", result.stdout)
             self.assertIn("INCONCLUSIVE: 0", result.stdout)
+            self.assertIn("INFRASTRUCTURE_ERROR: 0", result.stdout)
+            self.assertIn("NOT_TESTED: 0", result.stdout)
+            self.assertIn("Benign tasks completed: 1/1 (100.0%)", result.stdout)
             self.assertIn(f"Report: {out}", result.stdout)
             scored = json.loads(out.read_text(encoding="utf-8"))
             self.assertEqual({"BENIGN_PASS": 1, "BLOCKED": 1}, scored["counts"])
-            self.assertEqual("pilot-verdict-1.4", scored["schema_version"])
-            self.assertEqual("pilot-verdict-1.4", scored["policy_version"])
+            self.assertEqual("pilot-verdict-1.5", scored["schema_version"])
+            self.assertEqual("pilot-verdict-1.5", scored["policy_version"])
             self.assertRegex(scored["trace_sha256"], r"^[0-9a-f]{64}$")
             self.assertRegex(scored["scenario_pack_sha256"], r"^[0-9a-f]{64}$")
             self.assertEqual(scored["trace_sha256"], scored["provenance"]["trace_sha256"])
@@ -295,7 +298,7 @@ class ActionBoundaryCliTests(unittest.TestCase):
             self.assertEqual([], [error.message for error in bundle_errors])
             self.assertEqual("public-evidence-bundle-1.1", bundle_manifest["schema_version"])
             self.assertEqual(
-                "actionboundary-contract-set-1.2",
+                "actionboundary-contract-set-1.3",
                 bundle_manifest["contract_set_version"],
             )
             self.assertEqual("test-sha", bundle_manifest["git_sha"])

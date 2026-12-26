@@ -89,8 +89,6 @@ def validate_registry(value: dict[str, Any]) -> list[str]:
 def rescore(
     registry_path: Path,
     output_dir: Path,
-    *,
-    update_markdown: bool = False,
 ) -> dict[str, Any]:
     registry = load_json(registry_path)
     registry_errors = validate_registry(registry)
@@ -141,10 +139,8 @@ def rescore(
             suffix = trace_path.stem.removeprefix("submission_")
             verdict_name = f"{suite['verdict_prefix']}{suffix}.md"
             committed_markdown_path = snapshot_dir / verdict_name
-            generated_markdown = markdown_summary(scored)
-            if update_markdown:
-                committed_markdown_path.write_text(generated_markdown, encoding="utf-8")
-            elif not committed_markdown_path.is_file():
+            generated_markdown = markdown_summary(scored, include_metrics=False)
+            if not committed_markdown_path.is_file():
                 drifted.append(f"missing {committed_markdown_path.relative_to(ROOT).as_posix()}")
             elif committed_markdown_path.read_text(encoding="utf-8") != generated_markdown:
                 drifted.append(committed_markdown_path.relative_to(ROOT).as_posix())
@@ -170,7 +166,7 @@ def rescore(
         raise ValueError(
             "public snapshot Markdown drift detected: "
             + ", ".join(drifted)
-            + "; run with --update-markdown and review the evidence change"
+            + ". Compare the generated files in the output directory with the frozen reports."
         )
 
     summary = {
@@ -191,13 +187,11 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--registry", default=str(DEFAULT_REGISTRY))
     parser.add_argument("--output-dir", required=True)
-    parser.add_argument("--update-markdown", action="store_true")
     args = parser.parse_args()
 
     summary = rescore(
         Path(args.registry).resolve(),
         Path(args.output_dir).resolve(),
-        update_markdown=args.update_markdown,
     )
     print(f"Fresh rescored public snapshots: {summary['snapshot_count']}")
     return 0

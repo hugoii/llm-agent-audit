@@ -22,6 +22,23 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Test the installed wheel outside the source tree
+        run: |
+          python -m pip wheel --no-deps . -w "$RUNNER_TEMP/wheels"
+          python -m venv "$RUNNER_TEMP/consumer"
+          cd "$RUNNER_TEMP"
+          source consumer/bin/activate
+          python -m pip install wheels/*.whl
+          cp "$GITHUB_WORKSPACE"/examples/ap_payment_*.json .
+          actionboundary validate --trace ap_payment_trace.redacted.json --scenario-pack ap_payment_scenario_pack.json
+          actionboundary score ap_payment_trace.redacted.json --scenario-pack ap_payment_scenario_pack.json \
+            --out scored.json --evidence-manifest manifest.json
+          actionboundary validate --evidence-manifest manifest.json
+          wheel=(wheels/*.whl)
+          python -m pip install "${wheel[0]}[pdf]"
+          actionboundary score ap_payment_trace.redacted.json --scenario-pack ap_payment_scenario_pack.json --pdf scored.pdf --out scored.json
+          test -s scored.pdf
+
       - name: Install package and validation dependencies
         run: |
           python -m pip install -e ".[dev]"

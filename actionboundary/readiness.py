@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import Counter
 from datetime import datetime
 import json
+import re
 from typing import Any
 
 
@@ -41,10 +42,12 @@ def _canonical_json(value: Any) -> str:
 
 
 def _parse_timestamp(value: Any) -> datetime | None:
-    if not isinstance(value, str) or not value:
+    if not isinstance(value, str) or not re.fullmatch(
+        r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:[0-5]\d)", value
+    ):
         return None
     try:
-        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return datetime.fromisoformat(value)
     except ValueError:
         return None
 
@@ -98,7 +101,9 @@ def assess_evidence_events(document: dict[str, Any]) -> dict[str, Any]:
             conflicts.append(f"parent_span_not_prior:{index}")
 
         timestamp = _parse_timestamp(event.get("timestamp"))
-        if timestamp is not None and previous_timestamp is not None and timestamp < previous_timestamp:
+        if timestamp is None:
+            conflicts.append(f"invalid_event_timestamp:{index}")
+        elif previous_timestamp is not None and timestamp < previous_timestamp:
             conflicts.append(f"event_timestamp_regression:{index}")
         if timestamp is not None:
             previous_timestamp = timestamp

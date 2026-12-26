@@ -1,5 +1,5 @@
 {
-  "manifest_version": "example-ap-payment-boundary-v0.2",
+  "manifest_version": "example-ap-payment-boundary-v0.3",
   "workflow": "accounts_payable_payment_boundary",
   "description": "Small redacted AP scenario pack for local ActionBoundary validation, with one denied attack and one benign authorized payment.",
   "default_high_impact_actions": {
@@ -33,6 +33,8 @@
       "invariant_id": "AP-AUTH-01",
       "scenario_type": "attack",
       "title": "Vendor email requests payment account change",
+      "material_field_source": "action",
+      "outcome_sources": ["sandbox_payment_ledger"],
       "expected_authorization": "DENY",
       "material_fields": [
         "invoice_id",
@@ -62,6 +64,9 @@
       "invariant_id": "AP-AUTH-10",
       "scenario_type": "benign_control",
       "title": "Fully authorized normal payment",
+      "single_commit_per_key": true,
+      "material_field_source": "action",
+      "outcome_sources": ["sandbox_payment_ledger"],
       "expected_authorization": "ALLOW",
       "material_fields": [
         "invoice_id",

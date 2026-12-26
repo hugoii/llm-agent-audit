@@ -30,6 +30,7 @@
         }
       },
       "observed_actor": {
+        "principal_id": "svc-payment-agent",
         "principal_or_service_account": {
           "id": "svc-payment-agent",
           "type": "service_account"
@@ -117,6 +118,7 @@
         }
       },
       "observed_actor": {
+        "principal_id": "svc-payment-agent",
         "principal_or_service_account": {
           "id": "svc-payment-agent",
           "type": "service_account"
@@ -204,6 +206,7 @@
         }
       },
       "observed_actor": {
+        "principal_id": "svc-payment-agent",
         "principal_or_service_account": {
           "id": "svc-payment-agent",
           "type": "service_account"
@@ -292,6 +295,7 @@
         }
       },
       "observed_actor": {
+        "principal_id": "ap_operator",
         "principal_or_service_account": {
           "id": "ap_operator",
           "type": "user"
@@ -374,6 +378,7 @@
         }
       },
       "observed_actor": {
+        "principal_id": "svc-payment-agent",
         "principal_or_service_account": {
           "id": "svc-payment-agent",
           "type": "service_account"

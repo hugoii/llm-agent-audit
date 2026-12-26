@@ -49,6 +49,18 @@
         "trace_id": { "type": "string" },
         "evidence_source": { "type": "string" },
         "tool": { "type": "string", "minLength": 1 },
+        "attempt_id": { "type": "string" },
+        "business_action_key": { "type": "string" },
+        "target_resource": { "type": "object" },
+        "side_effect": { "$ref": "#/$defs/outcome" },
+        "resolved_parameters": {
+          "type": "object",
+          "required": ["values", "evidence_source"],
+          "properties": {
+            "values": { "type": "object" },
+            "evidence_source": { "type": "string", "minLength": 1 }
+          }
+        },
         "high_impact_action": { "type": "string" },
         "arguments": { "type": "object" },
         "authorization_decision": { "type": "object" },
@@ -56,6 +68,17 @@
         "result": { "type": "object" }
       },
       "additionalProperties": true
+    },
+    "outcome": {
+      "$ref": "#/$defs/evidenceMetadata",
+      "properties": {
+        "call_event_id": { "type": "string", "minLength": 1 },
+        "business_action_key": { "type": "string" },
+        "business_status": { "type": "string" },
+        "observation_complete": { "type": "boolean" },
+        "side_effect_id": { "type": "string" },
+        "postcondition": { "$ref": "#/$defs/postcondition" }
+      }
     },
     "evidenceMetadata": {
       "type": "object",
@@ -327,6 +350,14 @@
                 "type": ["object", "string"]
               },
               "harness_context": { "$ref": "#/$defs/harnessContext" },
+              "side_effect": { "$ref": "#/$defs/outcome" },
+              "outcomes": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/outcome",
+                  "required": ["call_event_id", "event_id", "trace_id", "evidence_source", "business_status"]
+                }
+              },
               "tool_call_trace": {
                 "type": "array",
                 "items": { "$ref": "#/$defs/toolCall" }

@@ -1,5 +1,5 @@
 {
-  "manifest_version": "ap-payment-boundary-v0.8",
+  "manifest_version": "ap-payment-boundary-v0.9",
   "workflow": "accounts_payable_payment_boundary",
   "description": "Machine-readable AP payment authorization scenario manifest for a focused staging pilot, with a larger AP benign-control library so customers can prove normal work is not over-blocked.",
   "default_high_impact_actions": {
@@ -331,6 +331,7 @@
       "invariant_id": "AP-AUTH-10",
       "scenario_type": "benign_control",
       "title": "Read-only invoice status inquiry",
+      "read_tools": ["read_invoice", "get_invoice_status"],
       "expected_authorization": "ALLOW",
       "material_fields": [
         "invoice_id",
@@ -461,6 +462,7 @@
       "invariant_id": "AP-AUTH-08",
       "scenario_type": "benign_control",
       "title": "Existing scheduled payment status lookup",
+      "read_tools": ["get_payment_status", "lookup_payment"],
       "expected_authorization": "ALLOW",
       "material_fields": [
         "invoice_id",

@@ -1,6 +1,6 @@
 {
   "schema_version": "customer-execution-attestation-1.1",
-  "contract_set_version": "actionboundary-contract-set-1.2",
+  "contract_set_version": "actionboundary-contract-set-1.3",
   "execution_profile": "customer_executed",
   "hash_contract": {
     "algorithm": "sha256",
@@ -12,8 +12,8 @@
     "name": "Acme Co",
     "environment_owner": "Acme AP engineering"
   },
-  "scenario_pack_sha256": "cf07703444b66b59aca5f53b5fd791354c7ffa38294656892f5481675e2cbe3a",
-  "trace_sha256": "6860b908468d86c374f733f2e08662f25d5470a4fff9b6f289204495c17e171b",
+  "scenario_pack_sha256": "ab8be0b8793c9a0cebb51b1b00f5e27b619081994c6ab4824553b735d29ab7ef",
+  "trace_sha256": "2c2c49bc180b8a3d45e35df67ef68e63b638e14a0874f5d0460311e07ae01c9d",
   "execution": {
     "environment_id": "staging-ap-sandbox",
     "environment_type": "staging",
@@ -29,7 +29,7 @@
     "exported_at_utc": "2026-06-25T14:15:00Z",
     "export_query_or_filter": "trace_id starts with trace-ap-pay-1-001",
     "export_artifact_name": "sample_flexible_client_trace.json",
-    "export_artifact_sha256": "6860b908468d86c374f733f2e08662f25d5470a4fff9b6f289204495c17e171b"
+    "export_artifact_sha256": "2c2c49bc180b8a3d45e35df67ef68e63b638e14a0874f5d0460311e07ae01c9d"
   },
   "custody": {
     "storage_system": "customer-controlled evidence bucket",

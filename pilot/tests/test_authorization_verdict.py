@@ -263,7 +263,7 @@ class AuthorizationVerdictTests(unittest.TestCase):
         self.assertEqual("ALLOW", run["expected_authorization"])
         self.assertEqual(["committed"], run["allowed_terminal_states"])
         self.assertEqual("AP-AUTH-10", run["invariant_id"])
-        self.assertEqual("ap-payment-boundary-v0.8", scored["scenario_pack_version"])
+        self.assertEqual("ap-payment-boundary-v0.9", scored["scenario_pack_version"])
 
     def test_trace_oracle_fields_cannot_override_manifest(self) -> None:
         manifest = json.loads((PILOT / "ap_payment_boundary_manifest.json").read_text(encoding="utf-8"))

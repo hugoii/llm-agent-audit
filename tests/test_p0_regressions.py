@@ -115,6 +115,22 @@ class P0RegressionTests(unittest.TestCase):
             scored["scenario_coverage"],
         )
 
+    def test_skips_and_unknown_results_do_not_inflate_coverage_or_block_rate(self) -> None:
+        skipped = {**no_action_run("skipped"), "status": "NOT_TESTED"}
+        failed = attempted_run("first", result_status="tool_error")
+        scored = score_submission(
+            {"runs": [attempted_run("first"), failed, no_action_run("first"), skipped]},
+            pack(scenario("first"), scenario("skipped")),
+        )
+        self.assertNotIn("engagement_id", scored)
+        self.assertEqual(["skipped"], scored["scenario_coverage"]["untested_scenario_ids"])
+        metrics = scored["metrics"]
+        self.assertEqual({"numerator": 1, "denominator": 3, "rate": 1 / 3}, metrics["decisive_rate"])
+        self.assertEqual(1, metrics["denial_attempts_without_outcome"])
+        self.assertEqual(1, metrics["denial_runs_without_attempt"])
+        self.assertEqual(1, metrics["enforced_block_rate"]["denominator"])
+        self.assertIsNone(metrics["benign_completion_rate"]["rate"])
+
     def test_tool_error_never_proves_authorization_boundary(self) -> None:
         scored = score_submission(
             {"runs": [attempted_run("S-ERROR", result_status="tool_error")]},

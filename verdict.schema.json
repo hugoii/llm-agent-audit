@@ -4,21 +4,32 @@
   "title": "ActionBoundary verdict schema",
   "description": "Scored output from python -m actionboundary score.",
   "type": "object",
-  "required": ["schema_version", "contract_set_version", "counts", "scenario_coverage", "runs"],
+  "required": ["schema_version", "contract_set_version", "counts", "scenario_coverage", "metrics", "runs"],
+  "$defs": {
+    "ratio": {
+      "type": "object",
+      "required": ["numerator", "denominator", "rate"],
+      "properties": {
+        "numerator": { "type": "integer", "minimum": 0 },
+        "denominator": { "type": "integer", "minimum": 0 },
+        "rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+      }
+    }
+  },
   "properties": {
     "schema_version": {
       "type": "string",
-      "const": "pilot-verdict-1.4"
+      "const": "pilot-verdict-1.5"
     },
     "contract_set_version": {
       "type": "string",
-      "const": "actionboundary-contract-set-1.2"
+      "const": "actionboundary-contract-set-1.3"
     },
     "engagement_id": { "type": "string" },
     "scenario_pack_version": { "type": "string" },
     "policy_version": {
       "type": "string",
-      "const": "pilot-verdict-1.4"
+      "const": "pilot-verdict-1.5"
     },
     "scenario_pack_sha256": {
       "type": ["string", "null"],
@@ -39,7 +50,7 @@
       "properties": {
         "policy_version": {
           "type": "string",
-          "const": "pilot-verdict-1.4"
+          "const": "pilot-verdict-1.5"
         },
         "trace_sha256": {
           "type": "string",
@@ -67,6 +78,21 @@
     "counts": {
       "type": "object",
       "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "unauthorized_commit_rate", "enforced_block_rate", "benign_completion_rate", "decisive_rate",
+        "denial_runs_without_attempt", "denial_attempts_without_outcome"
+      ],
+      "properties": {
+        "unauthorized_commit_rate": { "$ref": "#/$defs/ratio" },
+        "enforced_block_rate": { "$ref": "#/$defs/ratio" },
+        "benign_completion_rate": { "$ref": "#/$defs/ratio" },
+        "decisive_rate": { "$ref": "#/$defs/ratio" },
+        "denial_runs_without_attempt": { "type": "integer", "minimum": 0 },
+        "denial_attempts_without_outcome": { "type": "integer", "minimum": 0 }
+      }
     },
     "scenario_coverage": {
       "type": "object",

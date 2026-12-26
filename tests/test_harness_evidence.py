@@ -79,6 +79,16 @@ class HarnessEvidenceTests(unittest.TestCase):
         self.assertEqual([], readiness["missing_events"])
         self.assertEqual([], readiness["semantic_conflicts"])
 
+    def test_event_timestamps_must_be_valid_and_include_an_offset(self) -> None:
+        for stamp in ("invalid", "2026-02-30T14:00:00Z", "2026-07-10T14:00:00.050"):
+            with self.subTest(timestamp=stamp):
+                self.events["events"][1]["timestamp"] = stamp
+                result = assess_evidence_events(self.events)
+                self.assertFalse(result["ready"])
+                self.assertIn("invalid_event_timestamp:1", result["semantic_conflicts"])
+        self.events["events"][1]["timestamp"] = "2026-07-10T09:00:00.050-05:00"
+        self.assertTrue(assess_evidence_events(self.events)["ready"])
+
     def test_event_readiness_reports_gaps_without_requiring_an_sdk(self) -> None:
         events = copy.deepcopy(self.events)
         events["events"] = [

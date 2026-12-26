@@ -1,0 +1,2 @@
+include *.schema.json
+include pilot/customer_execution_attestation.schema.json

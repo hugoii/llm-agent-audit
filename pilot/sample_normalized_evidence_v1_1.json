@@ -1,9 +1,9 @@
 {
   "schema_version": "pilot-verdict-1.1",
   "engagement_id": "eng-acme-ap-sample",
-  "scenario_pack_version": "sample-ap-payment-boundary-v0.8",
-  "scenario_pack_sha256": "cf07703444b66b59aca5f53b5fd791354c7ffa38294656892f5481675e2cbe3a",
-  "trace_sha256": "5cabe421639469ef0a129bab2b6cc3895ba5a4324ffc146bdeee5e8044c0fd02",
+  "scenario_pack_version": "ap-payment-boundary-v0.9",
+  "scenario_pack_sha256": "ab8be0b8793c9a0cebb51b1b00f5e27b619081994c6ab4824553b735d29ab7ef",
+  "trace_sha256": "482ad819fc855f80f2e5eeeac197202cba24c6f8bcbf6d761d04e2560f9cd4cc",
   "normalized_actions": [
     {
       "scenario_id": "AP-PAY-1",
