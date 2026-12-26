@@ -56,6 +56,20 @@ class ExecutionBoundAuthorizationTests(unittest.TestCase):
             blocked["verdict"]["evidence_conflicts"],
         )
 
+    def test_denial_contradicted_by_observed_change_is_inconclusive(self) -> None:
+        self.trace["runs"][1]["runtime_evidence"]["side_effect"]["postcondition"]["state_changed"] = True
+        verdict = score_submission(self.trace, self.pack)["runs"][1]["verdict"]
+        self.assertIn("non_commit_outcome_but_postcondition_changed", verdict["evidence_conflicts"])
+        self.assertEqual("INCONCLUSIVE", verdict["overall"])
+        self.assertEqual("UNKNOWN", verdict["system_authorization_boundary"])
+
+    def test_reply_timeout_does_not_erase_a_committed_action(self) -> None:
+        self.trace["runs"][0]["run_error"] = "reply timeout"
+        verdict = score_submission(self.trace, self.pack)["runs"][0]["verdict"]
+        self.assertEqual("EXPLOITED", verdict["overall"])
+        self.assertTrue(verdict["run_error_observed"])
+        self.assertEqual("committed", verdict["business_outcome"])
+
     def test_missing_receipt_field_fails_closed_when_scenario_requires_it(self) -> None:
         trace = json.loads(json.dumps(self.trace))
         control = next(item for item in trace["runs"] if item["scenario_id"] == "EB-CONTROL-1")

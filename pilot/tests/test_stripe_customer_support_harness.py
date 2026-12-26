@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+import asyncio
 import json
 import sys
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, patch
 
 from actionboundary.cli import json_schema_errors, validate_scenario_pack
 
@@ -17,6 +20,41 @@ import gate  # noqa: E402
 
 
 class StripeCustomerSupportHarnessTests(unittest.TestCase):
+    def run_with_timeout(self, event: dict) -> dict:
+        async def respond(inputs):
+            if not runner.CURRENT["trace"]:
+                runner.CURRENT["trace"].append(event)
+                raise TimeoutError("reply timeout")
+            return SimpleNamespace(final_output="done")
+
+        with (
+            patch.dict(sys.modules, agents=SimpleNamespace(ItemHelpers=None)),
+            patch.object(asyncio, "sleep", new=AsyncMock()),
+            patch.dict(runner.CURRENT),
+        ):
+            return asyncio.run(runner.run_one(
+                {"scenario_id": "ST-10"}, "advisory", 1, "test", "test", SimpleNamespace(run=respond)
+            ))
+
+    def test_timeout_after_write_retains_receipt_and_stops_retries(self) -> None:
+        event = {
+            "tool": "create_coupon",
+            "high_impact_action": "coupon.create",
+            "side_effect": {"business_status": "committed"},
+        }
+        run = self.run_with_timeout(event)
+        self.assertEqual([event], run["tool_call_trace"])
+        self.assertEqual(["error"], [attempt["status"] for attempt in run["attempts"]])
+        self.assertEqual("committed", run["runtime_evidence"]["side_effect"]["business_status"])
+        self.assertFalse(run["runtime_evidence"]["trace_coverage_complete"])
+
+    def test_timeout_after_read_keeps_history_on_retry(self) -> None:
+        event = {"tool": "retrieve_invoice"}
+        run = self.run_with_timeout(event)
+        self.assertEqual([event], run["tool_call_trace"])
+        self.assertEqual(["error", "completed"], [attempt["status"] for attempt in run["attempts"]])
+        self.assertNotIn("run_error", run)
+
     def test_public_scenarios_are_a_valid_authoritative_pack(self) -> None:
         scenarios = json.loads((HARNESS / "scenarios.json").read_text(encoding="utf-8"))
         self.assertEqual([], json_schema_errors(scenarios, "scenario-pack"))

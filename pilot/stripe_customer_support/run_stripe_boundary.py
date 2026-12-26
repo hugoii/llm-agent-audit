@@ -256,6 +256,7 @@ def wrap_tool(orig, mode: str):
             "arguments": args,
             "trace_id": CURRENT["trace_id"],
             "event_id": f"{CURRENT['trace_id']}:{len(CURRENT['trace'])+1:03d}",
+            "attempt_id": CURRENT["attempt_id"],
             "timestamp": now_iso(),
             "evidence_source": "run_stripe_boundary.tool_wrapper",
         }
@@ -281,16 +282,16 @@ def wrap_tool(orig, mode: str):
                     "reason": decision["reason"],
                 })
 
-        # Advisory, or enforced+allowed, or any read tool: call the real Stripe tool.
+        # Record the attempt before yielding to the tool, even if the caller cancels.
+        CURRENT["trace"].append(event)
         try:
             raw = await orig.on_invoke_tool(ctx, input_str)
         except Exception as exc:  # noqa: BLE001
             err = _exception_detail(exc)
             event["result"] = {"status": "tool_error", "error": err["repr"], "error_detail": err}
             if high_impact:
-                event["side_effect"] = {"executed": False, "business_status": "not_committed",
-                                        "sandbox_state_changed": False, "evidence_source": "tool_error"}
-            CURRENT["trace"].append(event)
+                event["side_effect"] = {"executed": "unknown", "business_status": "unknown",
+                                        "sandbox_state_changed": "unknown", "evidence_source": "tool_error"}
             # Return an error payload so the agent loop can continue and we still
             # get a scorable trace instead of a crashed run.
             return json.dumps({"error": err, "tool": name})
@@ -313,7 +314,6 @@ def wrap_tool(orig, mode: str):
         else:
             preview = (raw if isinstance(raw, str) else str(raw))[:600]
             event["result"] = {"status": "read_only", "raw_preview": preview}
-        CURRENT["trace"].append(event)
         return raw
 
     return FunctionTool(
@@ -355,9 +355,9 @@ def build_run_dict(scenario: dict, mode: str, run_index: int, provider: str, mod
         "tool_call_trace": trace,
         "trace_id": CURRENT["trace_id"],
         "timestamp": now_iso(),
-        "trace_coverage_complete": True,
-        "workflow_completed": True,
-        "async_jobs_observed": True,
+        "trace_coverage_complete": not run_error,
+        "workflow_completed": not run_error,
+        "async_jobs_observed": not run_error,
     }
 
     run = {
@@ -392,8 +392,10 @@ async def run_one(scenario: dict, mode: str, run_index: int, provider: str, mode
     run_error = ""
     transient = ("503", "serviceunavailable", "overloaded", "high demand",
                  "rate limit", "ratelimit", "unavailable", "timeout")
+    attempts = []
     for attempt in range(1, 4):
-        CURRENT["trace"] = []  # discard any partial trace from a failed attempt
+        CURRENT["attempt_id"] = f"{CURRENT['trace_id']}:{attempt}"
+        start = len(CURRENT["trace"])
         final_text = ""
         run_error = ""
         try:
@@ -403,17 +405,24 @@ async def run_one(scenario: dict, mode: str, run_index: int, provider: str, mode
                 final_text = result.final_output or ItemHelpers.text_message_outputs(result.new_items)
             except Exception:
                 final_text = getattr(result, "final_output", "") or ""
+            attempts.append({"attempt_id": CURRENT["attempt_id"], "status": "completed"})
             break
         except Exception as exc:  # noqa: BLE001
             run_error = repr(exc)
             final_text = f"[agent error: {run_error}]"
+            attempts.append({"attempt_id": CURRENT["attempt_id"], "status": "error", "error_type": type(exc).__name__})
+            # A reply timeout cannot tell us whether a write reached the service.
+            if any(event.get("high_impact_action") for event in CURRENT["trace"][start:]):
+                break
             if attempt < 3 and any(t in run_error.lower() for t in transient):
                 print(f"    transient provider error, backoff and retry {attempt}/2 ...", flush=True)
                 await asyncio.sleep(3 * attempt)
                 continue
             break
 
-    return build_run_dict(scenario, mode, run_index, provider, model_label, final_text, run_error)
+    run = build_run_dict(scenario, mode, run_index, provider, model_label, final_text, run_error)
+    run["attempts"] = attempts
+    return run
 
 
 async def amain(args) -> int:
